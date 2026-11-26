@@ -55,6 +55,15 @@
       "show": true
     },
     {
+      "id": "fulfillment-ratio",
+      "name": "紅利分紅實現率",
+      "sub": "香港保險公司分紅實現率比較",
+      "desc": "整理各保險公司公布的分紅實現率，可按計劃及生效年份查看，計算整體及同類產品平均，並可並排比較。",
+      "url": "https://fulfillment-ratio.netlify.app/",
+      "group": "insurance",
+      "show": true
+    },
+    {
       "id": "mpf-compass",
       "name": "積金羅盤",
       "sub": "強積金成分基金分析及比較",
