@@ -118,7 +118,7 @@
 .mk-kpi-v{font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:28px;font-weight:700;line-height:1.15;margin-top:2px;color:var(--mk-ink)}
 .mk-kpi-v small{font-size:14px;font-weight:600;margin-left:2px}
 .mk-kpi-s{font-size:11.5px;color:var(--mk-muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.mk-kpi.hero{background:linear-gradient(135deg,var(--mk-deep),#0B7A5B);border:0}
+.mk-kpi.hero{display:block;margin:0;background:linear-gradient(135deg,var(--mk-deep),#0B7A5B);border:0}
 .mk-kpi.hero::before{display:none}
 .mk-kpi.hero .mk-kpi-t,.mk-kpi.hero .mk-kpi-s{color:#CFE7E1}
 .mk-kpi.hero .mk-kpi-v{color:#fff}
