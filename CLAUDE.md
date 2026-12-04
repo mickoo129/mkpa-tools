@@ -21,6 +21,7 @@
 | `mickoo129/mpf-compass` | 積金羅盤：強積金成分基金分析 | React + Vite（要 build），GitHub Actions 更新 MPFA 資料 |
 | `mickoo129/public-rental-housing` | 公屋全程指南 | 純前端 |
 | `mickoo129/vhis-rate` | 自願醫保保費規劃 | 純前端 |
+| `mickoo129/policy_summary` | 綜合保單檢視：客戶系統，整合多份保單出保障缺口報告（顧問自用，noindex；repo 名用底線係用家指定） | 純前端 ＋ 用家 Google Sheet 嘅 Apps Script 接駁器（`apps-script/Code.gs`） |
 
 每個工具 repo 都有自己嘅 CLAUDE.md，指返嚟呢份標準。
 
@@ -115,6 +116,7 @@
 | hk-medical-insurance-compare | `shield-plus` |
 | mpf-compass | `compass` |
 | oala | `elder-cane` |
+| policy_summary | `docs-stack` |
 | public-rental-housing | `house` |
 | vhis-rate | `medical-cross` |
 
