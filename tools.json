@@ -131,7 +131,7 @@
       "name": "綜合保單檢視",
       "sub": "整合多份保單，看清保障缺口",
       "desc": "顧問自用。客戶系統：上傳保單 PDF 或手動輸入，整合不同公司保單，出保障缺口報告，記錄喺 Google Sheet。",
-      "url": "https://policy-summary.netlify.app/",
+      "url": "https://summaryrep.netlify.app/",
       "group": "insurance",
       "show": false
     }
