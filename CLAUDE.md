@@ -238,7 +238,7 @@
 - 抓完做合理性檢查（例如數值突然變 0、超出合理範圍、項目數目少咗一半），唔合理就唔更新，照用上一次正確嘅數據。
 - 抓唔到或者檢查唔過要通知用家（GitHub Actions 失敗電郵），唔好靜靜雞失敗。
 
-### 重點表達（總結卡、評級、表格分色、Emoji）
+### 重點表達（總結卡、評級、表格分色、細 icon）
 
 設計統一之外，要令客人一眼見到重點。樣式喺 `_standard/mkpa.css`「重點表達」一段。
 
@@ -255,7 +255,18 @@
   - 唔係「保障夠唔夠」嘅結果（例如長生津、公屋合資格／唔合資格／接近上限）**唔好用呢套字眼**，照用綠／琥珀／紅語意色，但用同一個膠囊樣式（`.mk-rate.ok`／`.warn`／`.bad`／`.info`）。
   - 評級要附一句評級標準說明（列印版亦要），寫明「只作參考，以您提供的資料計算」。
 - **表格分色**（`tr.mk-row.mk-cat-N`）：有分類嘅比較表，每行用該分類淺底，第一格左邊分類色條；表頭用深青綠。準備程度可以加進度條（`.mk-meter`）。
-- **Emoji**：適量，只放喺**標題前面**同**表格每行開頭**（例如 🏥 醫療、🩺 危疾、👨‍👩‍👧 人壽、🦺 意外、💵 應急、💰 儲蓄、📈 投資），唔好每句都有、唔好放喺數字或者按鈕入面。同一樣嘢喺所有工具用同一個 emoji。
+- **細 icon（唔用 emoji）**：2026 年 12 月用家覺得 emoji 令工具睇落 low（彩色卡通、每部機畫法唔同），改用**單色線條 icon**，同工具 icon 一個風格。用 `<i class="mk-ic-名" aria-hidden="true"></i>`（一個 class；JS 字串入面可以寫 `<i class=mk-ic-名 aria-hidden=true></i>` 免引號撞）（樣式喺 `mkpa.css`「細 icon」，CSS mask，唔使連外面網站）；顏色跟文字（標題入面就係標題色），表格分色行、總結卡入面自動用分類文字色。只放喺**標題前面**、**表格每行開頭**同**總結卡標題**，唔好每句都有、唔好放喺數字或者按鈕入面。**唔好再用 emoji。**同一樣嘢喺所有工具用同一個 icon：
+  | 意思 | icon | 意思 | icon |
+  |---|---|---|---|
+  | 醫療 | `first-aid-kit` | 醫院 | `building-hospital` |
+  | 危疾 | `heartbeat` | 癌症 | `ribbon-health` |
+  | 人壽／家人 | `users-group` | 意外 | `bandage` |
+  | 應急現金、每月金額 | `cash` | 儲蓄 | `pig-money` |
+  | 投資、強積金、上升 | `trending-up` | 缺口、下跌 | `trending-down` |
+  | 保障 | `shield-check` | 銀行、資產 | `building-bank` |
+  | 收費、保費 | `receipt` | 時間、年期 | `hourglass` |
+  | 留意、搜尋 | `search` | 地點 | `map-pin` |
+  - 其他現成：`route` 計劃、`cloud-storm` 風險事件、`bucket` 四桶金、`triangle` 金字塔、`target`、`trophy` 最高、`gift` 優惠、`scale` 比較／風險、`world` 地區、`chart-bar`、`chart-line`、`chart-pie`、`circle-check`、`coins`、`home` 住屋、`cake` 年齡、`id` 身份／居港、`wallet` 入息、`list-details`、`bulb`、`calculator`、`calendar`、`building` 公司、`sort-descending`、`table`、`pin`、`info-circle`、`ambulance`、`stethoscope` 診所、`briefcase` 工作、`shopping-cart` 物價、`thumb-up` 較佳、`circle-plus` 附加。要新 icon 用 `_standard/make-mk-ic.py` 加。
 - 列印方向照舊按內容決定（一般 A4 直向，闊表格用橫向）。
 
 ### 輸入欄、下拉選單、標題
