@@ -19,10 +19,11 @@
 <!-- 樣式跟 claimsreport：淺色底；分頁掣喺工具名右邊，手機落第二行左右捲動 -->
 <header class="mk-header">
   <div class="mk-wrap mk-bar">
-    <a class="mk-title" href="./"><img class="mk-logo" src="favicon.svg" alt="" width="32" height="32"><span class="mk-name">工具名稱<small class="mk-sub">一句工具簡介</small></span></a>
-    <!-- 有分頁先放：放喺工具名右邊（手機自動落第二行），每粒用 .mk-tab + .mk-cat-N；冇分頁就刪走成個 nav -->
+    <a class="mk-title" href="./"><img class="mk-logo" src="favicon.svg" alt="" width="32" height="32"><h1 class="mk-name">工具名稱<small class="mk-sub">一句工具簡介</small></h1></a>
+    <!-- 內容本身已經有 <h1> 嘅工具，呢度改返 <span class="mk-name">，一頁只可以有一個 <h1> -->
+    <!-- 有分頁先放（選中嗰粒加 aria-current="page"，轉分頁時用 JS 搬；唔好用 role="tab"／tablist）：放喺工具名右邊（手機自動落第二行），每粒用 .mk-tab + .mk-cat-N；冇分頁就刪走成個 nav -->
     <nav class="mk-tabs" aria-label="分頁">
-      <a class="mk-tab mk-cat-1 on" href="#a">分頁一</a>
+      <a class="mk-tab mk-cat-1" href="#a" aria-current="page">分頁一</a>
       <a class="mk-tab mk-cat-2" href="#b">分頁二</a>
     </nav>
     <div class="mk-actions">
