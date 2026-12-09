@@ -8,7 +8,7 @@
 
 | Repo | 工具 | 類型 |
 |---|---|---|
-| `mickoo129/mkpa-home` | MKPA 工具箱（主頁 https://mkpa.netlify.app/，自動讀 `tools.json` 列出所有工具） | 純前端 |
+| `mickoo129/mkpa-home` | MKPA 工具箱（主頁 https://mkpa.netlify.app/，自動讀 `tools.json` 列出所有工具；顧問自用入口，noindex，各工具頁尾唔再連去） | 純前端 |
 | `mickoo129/bankrate` | 定存息口通：香港銀行定期息口比較 | 純前端（`public/`）＋ 爬蟲，GitHub Actions 每 2 小時更新 |
 | `mickoo129/ci-promotion` | 危疾定義更新計劃（顧問自用，noindex） | 純前端 |
 | `mickoo129/claimsreport` | 理賠數據解讀 2019–2025 | 純前端 |
@@ -306,7 +306,7 @@
 
 ### 頁尾（每個工具一樣）
 
-由上至下：工具專屬免責聲明 → 資料來源（如有）→ 電子名片 → MKPA 工具箱連結 → 版權。
+由上至下：工具專屬免責聲明 → 資料來源（如有）→ 電子名片 → 版權。
 
 ```html
 <footer class="mk-footer">
@@ -315,7 +315,6 @@
     <a href="https://api.portfoplus.com/api/v1/adviser/5e41564ab3b1bc00153394db?m=link&amp;r=adviser" target="_blank" rel="noopener">查看電子名片 →</a>
     <span>可直接 WhatsApp、加 IG 或儲存聯絡資料</span>
   </p>
-  <p class="mk-home-link"><a href="https://mkpa.netlify.app/" target="_blank" rel="noopener">MKPA 工具箱：更多實用工具 ↗</a></p>
   <p class="mk-copy">© <span class="mk-year">2026</span> Michael Koo Protection Alliance (MKPA). 版權所有。</p>
 </footer>
 <script>document.querySelectorAll('.mk-year').forEach(e=>e.textContent=new Date().getFullYear());</script>
@@ -323,8 +322,8 @@
 
 - **聯絡資料只用電子名片連結**，唔好喺工具顯示電話、WhatsApp 號碼、電郵、牌照號碼，亦唔好加顧問資料輸入欄。
 - 「分享去 WhatsApp」呢類分享功能可以保留，佢唔係聯絡資料。
-- **最後兩行（MKPA 工具箱、版權行）一律靠左**，兩行之間 8px、中間唔加分隔線，上面同電子名片隔 16px；由 `mkpa.css` 控制（螢幕先生效，列印照各工具自己），工具唔好再自己改呢兩行嘅對齊同距離（2026 年 12 月統一：之前各工具由 0 至 28px 都有，有啲置中、有啲擺右邊）。
-- **MKPA 工具箱連結**（`.mk-home-link`）：主頁 `https://mkpa.netlify.app/`，一定開新分頁（`target="_blank"`），列印唔印。只放頁尾；頁頭標題旁嘅 icon 照舊返自己工具最頂，唔好改做去主頁。
+- **頁尾唔放「MKPA 工具箱」連結**（2026 年 12 月用家決定：工具經「分享呢個方案」或者網址傳俾客人，客人唔應該見到工具箱入口；用家自己用書籤開 https://mkpa.netlify.app/）。工具箱主頁設定咗唔俾搜尋器收錄。頁頭標題旁嘅 icon 照舊返自己工具最頂。
+- **版權行一律靠左**，同上面電子名片隔 16px、唔加分隔線；由 `mkpa.css` 控制（螢幕先生效，列印照各工具自己），工具唔好再自己改佢嘅對齊同距離（2026 年 12 月統一）。
 
 ### 列印／存 PDF（每個工具都要有）
 
