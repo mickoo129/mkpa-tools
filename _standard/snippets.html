@@ -120,3 +120,24 @@ function lab(w){var e=w,h=null;while(e&&e!==document.body&&!h){var p=e.previousE
 return (h?h.textContent.replace(/\s+/g,' ').trim().slice(0,40)+'：':'')+'表格，可左右捲動';}
 function fix(){t=0;document.querySelectorAll(SEL).forEach(function(w){if(w.hasAttribute('tabindex'))return;w.tabIndex=0;w.setAttribute('role','region');if(!w.hasAttribute('aria-label'))w.setAttribute('aria-label',lab(w));});}
 fix();new MutationObserver(function(){if(!t)t=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true});})();</script>
+
+
+<!-- 8. 上限對照條／分級條（2026-12）：JS 字串產生，樣式喺 mkpa.css .mk-limit／.mk-tiers。money 用工具自己嘅格式化函數 -->
+<script>
+/* mkLimit("資產", 520000, 590000, money) → 一行對照條；90% 以上琥珀、超出紅 */
+function mkLimit(label, val, lim, money){
+  var r = lim ? val / lim : 0, cls = val > lim ? 'bad' : r >= 0.9 ? 'warn' : 'ok';
+  var gap = val > lim ? '超出 ' + money(val - lim) : (cls === 'warn' ? '接近上限，' : '') + '仍有 ' + money(lim - val);
+  return '<div class="mk-limit ' + cls + '"><div class="mk-limit-h"><span class="mk-limit-k">' + label + '</span><span class="mk-limit-v"><b>' + money(val) + '</b>／上限 ' + money(lim) + '</span></div>'
+    + '<div class="mk-limit-bar" aria-hidden="true"><i style="width:' + Math.min(100, r * 100).toFixed(1) + '%"></i></div><div class="mk-limit-gap">' + gap + '</div></div>';
+}
+/* mkTiers([{n:"正常租金",from:0,to:51740,lv:0},…], 70000, maxShown, money)：每級一段，按金額闊度；最後一級 to 填 null */
+function mkTiers(tiers, val, max, money){
+  var span = function(t){ return ((t.to == null ? max : Math.min(t.to, max)) - t.from) / max; };
+  var on = tiers.findIndex(function(t){ return val >= t.from && (t.to == null || val <= t.to); });
+  var pin = Math.max(8, Math.min(92, val / max * 100));
+  return '<div class="mk-tiers"><b class="mk-tiers-pin" style="left:' + pin + '%">你在這裡</b><div class="mk-tiers-bar" aria-hidden="true">'
+    + tiers.map(function(t, i){ return '<span class="lv' + t.lv + (i === on ? ' on' : '') + '" style="flex:' + span(t) + '"></span>'; }).join('')
+    + '</div><div class="mk-tiers-lab">' + tiers.map(function(t, i){ return '<span class="' + (i === on ? 'on' : '') + '" style="flex:' + span(t) + '">' + t.n + '<br><i>' + (i ? money(t.from) : '') + '</i></span>'; }).join('') + '</div></div>';
+}
+</script>
