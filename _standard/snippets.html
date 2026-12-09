@@ -141,3 +141,29 @@ function mkTiers(tiers, val, max, money){
     + '</div><div class="mk-tiers-lab">' + tiers.map(function(t, i){ return '<span class="' + (i === on ? 'on' : '') + '" style="flex:' + span(t) + '">' + t.n + '<br><i>' + (i ? money(t.from) : '') + '</i></span>'; }).join('') + '</div></div>';
 }
 </script>
+
+
+<!-- 9. 按客人情況列印（2026-12）：列印掣改用 mkPrintAsk({...})；頁面要有 <div class="mk-print-case" id="printCase"></div>，beforeprint 時填「列印情況」 -->
+<script>
+/* mkPrintAsk({ ready:()=>bool, only:'只印這位客人的情況', onlyNote:'約 1–2 頁', full:'印全份指南', fullNote:'', onlyClass:'mk-print-only' })
+   ready() 回 false（例如未計過）就直接印全份；body 加 onlyClass 時，工具自己用 CSS 收起其他章節；印完自動移走 */
+function mkPrintAsk(o){
+  o = o || {};
+  if (window.mkPrintBlocked && window.mkPrintBlocked()) { window.mkPrintHelp && window.mkPrintHelp(); return; }
+  if (o.ready && !o.ready()) { window.print(); return; }
+  var d = document.getElementById('mkPask');
+  if (!d) { d = document.createElement('dialog'); d.id = 'mkPask'; d.className = 'mk-pask'; d.setAttribute('aria-labelledby', 'mkPaskT'); document.body.appendChild(d); }
+  d.innerHTML = '<h2 id="mkPaskT">想印哪一份？</h2>'
+    + '<button type="button" class="mk-pask-btn on" data-m="only">' + (o.only || '只印這位客人的情況') + '<small>' + (o.onlyNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-btn" data-m="full">' + (o.full || '印全份') + '<small>' + (o.fullNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-x" data-m="x">取消</button>';
+  d.onclick = function(e){
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    d.close(); if (b.dataset.m === 'x') return;
+    if (b.dataset.m === 'only') document.body.classList.add(o.onlyClass || 'mk-print-only');
+    setTimeout(function(){ window.print(); }, 60);
+  };
+  d.showModal(); d.querySelector('.mk-pask-btn').focus();
+}
+addEventListener('afterprint', function(){ document.body.classList.remove('mk-print-only'); });
+</script>
