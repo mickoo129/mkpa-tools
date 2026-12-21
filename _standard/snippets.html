@@ -179,3 +179,41 @@ while(n=w.nextNode()){var v=n.nodeValue;if(!T.test(v)||!n.parentNode||SKIP[n.par
 var x=v.replace(A,'$1'+N).replace(D,'$1'+N).replace(B,'$1'+N).replace(C,'$1'+N);if(x!==v)n.nodeValue=x;}}
 fix();new MutationObserver(function(){if(!q)q=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
 <!-- /MKPA 排版 -->
+
+<!-- 11. 要計／不用計一覽（2026-12，社會福利工具；樣式喺 mkpa.css「要計／不用計一覽」） -->
+<!-- 基本版 -->
+<div class="mk-ct" id="counts">
+  <h2 class="mk-ct-h">甚麼要計、甚麼不用計？</h2>
+  <p class="mk-ct-sub">橙色是要計的，綠色是不用計的。【計邊個嘅錢，例如：單身只計自己；已婚或同居要把兩人的加起來。】</p>
+  <div class="mk-ct-jump mk-no-print"><a href="#ct-yes" class="yes">要計 ↓</a><a href="#ct-no" class="no">不用計 ↓</a></div>
+  <div class="mk-ct-grid">
+    <div class="mk-ct-col yes" id="ct-yes">
+      <div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div>
+      <h3 class="mk-ct-grp"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產（加起來的總值）</h3>
+      <ul><li><b>銀行存款、現金</b><span>港幣、外幣、定期都計。</span></li>
+          <li><b>某項目 <span class="mk-ct-tag">申請時</span></b><span>只適用某個情況就加標籤。</span></li></ul>
+      <h3 class="mk-ct-grp"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息</h3>
+      <ul><li><b>工作收入</b><span>工資、兼職、自僱收入。</span></li></ul>
+    </div>
+    <div class="mk-ct-col no" id="ct-no">
+      <div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
+      <ul><li><b>自己住的樓（香港）</b><span>一個自住物業不用計。</span></li></ul>
+      <h3 class="mk-ct-grp"><i class="mk-ic-circle-check" aria-hidden="true"></i>可以扣除</h3>
+      <ul><li><b>強制性強積金供款</b><span>從入息扣除。</span></li></ul>
+    </div>
+  </div>
+  <p class="mk-ct-warn"><b>特別限制：</b>【例如不可以擁有香港住宅物業】</p>
+  <p class="mk-ct-more mk-no-print">想把要計的加起來，看看有沒有超出上限？<a href="#tools">用快速計算 →</a></p>
+</div>
+<!-- 對照版（兩個計劃）：每行 = 名稱 + 每個計劃一格（<small> 係手機顯示嘅計劃名） -->
+<div class="mk-ct" id="ref">
+  <h2 class="mk-ct-h">甚麼要計、甚麼不用計？</h2>
+  <p class="mk-ct-sub">同一筆錢，兩個部門的計法不同。橙色是要計的，綠色是不用計的。</p>
+  <h3 class="mk-ctx-grp"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產</h3>
+  <div role="group" aria-label="資產：甲與乙計法對照">
+    <div class="mk-ctx-hd" aria-hidden="true"><div>項目</div><div>甲計劃</div><div>乙計劃</div></div>
+    <div class="mk-ctx-row"><div><b>有保障成份的保單</b><span>有人壽、醫療、危疾保障</span></div>
+      <div class="mk-ctx-c"><small>甲計劃</small><span class="mk-cp no">不用計</span><em>現金價值不用計</em></div>
+      <div class="mk-ctx-c"><small>乙計劃</small><span class="mk-cp yes">要計</span><em>現金價值要計</em></div></div>
+  </div>
+</div>

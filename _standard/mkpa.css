@@ -235,6 +235,81 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-pask-btn.on{border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand);background:var(--mk-brand-soft)}
 .mk-pask-btn:hover{border-color:var(--mk-brand)}
 .mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
+/* ---- 要計／不用計一覽（2026 年 12 月，長生津指南長者試用後定）：社會福利工具講「邊啲計入息、邊啲計資產、邊啲唔使計」 ----
+   基本版 .mk-ct：左「要計」（分資產／每月入息）、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
+   橙色＝要計、綠色＝不用計（喺呢度唔代表人壽）；一定有字同 icon，唔淨靠顏色。字刻意大（長者）。 */
+.mk-ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
+.mk-ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
+.mk-ct-sub{font-size:18px;line-height:1.6;color:var(--mk-ink);margin:0 0 16px}
+.mk-ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.mk-ct-col{border-radius:14px;padding:0 20px 14px;border:2px solid}
+.mk-ct-col.yes{border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-col.no{border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-head{display:flex;align-items:center;gap:10px;margin:0 -20px 4px;padding:12px 20px;font-size:24px;font-weight:900;color:#fff;border-radius:11px 11px 0 0}
+.mk-ct-col.yes .mk-ct-head{background:var(--mk-cat-2-ink)} .mk-ct-col.no .mk-ct-head{background:var(--mk-brand-ink)}
+.mk-ct-head i{font-size:24px}
+.mk-ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
+.mk-ct-col.no .mk-ct-grp{color:var(--mk-brand-ink)}
+.mk-ct-col ul{list-style:none;margin:0;padding:0}
+.mk-ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
+.mk-ct-col.no li{border-top-color:#CDEBDA}
+.mk-ct-col li:first-child{border-top:0}
+.mk-ct-col li b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ct-col li span{display:block;font-size:17px;line-height:1.6;color:var(--mk-ink);margin-top:2px}
+.mk-ct-tag,.mk-ct-col li .mk-ct-tag{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.5;background:#fff;color:var(--mk-deep);border:1px solid var(--mk-line);white-space:nowrap}
+.mk-ct-warn{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--mk-warn-soft);border-left:4px solid #D99A00;font-size:17px;line-height:1.6;color:var(--mk-ink)}
+.mk-ct-more{margin:16px 0 0;font-size:17px} .mk-ct-more a{font-weight:700}
+.mk-ct-jump{display:none;gap:10px;margin:0 0 14px}
+.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid}
+.mk-ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mk-ct-seg button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.mk-ct-seg button[aria-pressed="true"]{background:var(--mk-deep);border-color:var(--mk-deep);color:#fff}
+@media (max-width:860px){.mk-ct-jump{display:flex}.mk-ct-grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .mk-ct{padding:18px 14px;margin-top:22px}
+  .mk-ct-h{font-size:23px} .mk-ct-sub{font-size:17px}
+  .mk-ct-col{padding:0 14px 10px} .mk-ct-head{margin:0 -14px 4px;padding:12px 14px;font-size:22px}
+  .mk-ct-col li b{font-size:18px} .mk-ct-col li span{font-size:16px}
+}
+/* 對照版：每行一項，右邊兩格（例如長生津｜公屋），每格一粒膠囊＋一句 */
+.mk-ctx-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:18px 0 6px;color:var(--mk-deep)}
+.mk-ctx-hd,.mk-ctx-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.mk-ctx-hd{padding:8px 0;border-bottom:2px solid var(--mk-deep);font-size:17px;font-weight:900;color:var(--mk-deep)}
+.mk-ctx-row{padding:12px 0;border-bottom:1px solid var(--mk-line)}
+.mk-ctx-row>div:first-child b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ctx-row>div:first-child span{display:block;font-size:16px;line-height:1.55;color:var(--mk-muted);margin-top:2px}
+.mk-ctx-c em{display:block;font-style:normal;font-size:16px;line-height:1.55;color:var(--mk-ink);margin-top:4px}
+.mk-ctx-c small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;font-size:14px;font-weight:700;color:var(--mk-muted)} /* 闊畫面靠表頭，讀屏軟件照讀 */
+.mk-cp{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;font-size:16px;font-weight:900;line-height:1.5;border:2px solid;white-space:nowrap}
+.mk-cp.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-cp.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-cp.part{color:#5A4300;border-color:#D99A00;background:var(--mk-warn-soft)}
+.mk-cp.bad{color:#fff;border-color:var(--mk-danger);background:var(--mk-danger)}
+.mk-cp.na{color:var(--mk-muted);border-color:var(--mk-line);background:#fff}
+@media (max-width:680px){
+  .mk-ctx-hd{display:none}
+  .mk-ctx-row{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .mk-ctx-row>div:first-child{grid-column:1/-1}
+  .mk-ctx-c small{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block}
+}
+@media print{
+  .mk-ct{border:0;padding:0;margin:10px 0 0}
+  .mk-ct-h{font-size:15pt} .mk-ct-sub{font-size:10pt;margin-bottom:8px}
+  .mk-ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .mk-ct-head{font-size:13pt;padding:6px 12px;margin-bottom:0}
+  .mk-ct-grp,.mk-ctx-grp{font-size:11pt;margin:8px 0 2px}
+  .mk-ct-col li{padding:2px 0;break-inside:avoid}
+  .mk-ct-col li b,.mk-ctx-row>div:first-child b{font-size:10pt;line-height:1.3} .mk-ct-col li span,.mk-ctx-row>div:first-child span,.mk-ctx-c em{font-size:9pt;line-height:1.35;margin-top:0}
+  .mk-ct-tag{font-size:8pt}
+  .mk-ct-warn{font-size:9pt;padding:6px 10px}
+  .mk-ctx-hd{display:grid!important;font-size:10pt;padding:3px 0}
+  .mk-ctx-row{grid-template-columns:1.1fr 1fr 1fr!important;padding:4px 0;break-inside:avoid}
+  .mk-ctx-row>div:first-child{grid-column:auto!important}
+  .mk-cp{font-size:9pt;padding:0 6px;border-width:1px}
+  .mk-ct-jump,.mk-ct-seg,.mk-ct-more{display:none!important}
+}
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
