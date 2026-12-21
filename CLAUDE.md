@@ -20,6 +20,7 @@
 | `mickoo129/oala` | 長者生活津貼全程指南 | 純前端 |
 | `mickoo129/mpf-compass` | 積金羅盤：強積金成分基金分析 | React + Vite（要 build），GitHub Actions 更新 MPFA 資料 |
 | `mickoo129/public-rental-housing` | 公屋全程指南 | 純前端 |
+| `mickoo129/home-ownership-scheme` | 居屋全程指南：綠表、白表、白居二、綠置居由申請到上樓，連首期及供款計算 | 純前端 |
 | `mickoo129/vhis-rate` | 自願醫保保費規劃 | 純前端 |
 | `mickoo129/policy_summary` | 綜合保單檢視：客戶系統，整合多份保單出保障缺口報告（顧問自用，noindex；repo 名用底線係用家指定） | 純前端 ＋ 用家 Google Sheet 嘅 Apps Script 接駁器（`apps-script/Code.gs`） |
 
@@ -120,6 +121,7 @@
 | oala | `elder-cane` |
 | policy_summary | `docs-stack` |
 | public-rental-housing | `house` |
+| home-ownership-scheme | `house-key` |
 | vhis-rate | `medical-cross` |
 
 ### 第一個畫面（2026 年 12 月加）

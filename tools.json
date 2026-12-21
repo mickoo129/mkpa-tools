@@ -109,6 +109,15 @@
       "show": true
     },
     {
+      "id": "home-ownership-scheme",
+      "name": "居屋全程指南",
+      "sub": "綠表、白表、白居二由申請到上樓",
+      "desc": "居屋綠表、白表、白居二同綠置居嘅資格、一表三抽、揀樓流程，仲可以計首期同每月供款。",
+      "url": "https://hoshk.netlify.app/",
+      "group": "welfare",
+      "show": true
+    },
+    {
       "id": "elderly-housing-calc",
       "name": "長者公屋＋長生津計算機",
       "sub": "一次過看長生津及公屋資格",
