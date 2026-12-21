@@ -179,3 +179,29 @@ while(n=w.nextNode()){var v=n.nodeValue;if(!T.test(v)||!n.parentNode||SKIP[n.par
 var x=v.replace(A,'$1'+N).replace(D,'$1'+N).replace(B,'$1'+N).replace(C,'$1'+N);if(x!==v)n.nodeValue=x;}}
 fix();new MutationObserver(function(){if(!q)q=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
 <!-- /MKPA 排版 -->
+
+<!-- 11. 要計／不用計一覽（2026-12，資格審查工具：長生津、公屋等）：放喺大標題同頂部數字下面；樣式喺 mkpa.css .mk-counts。
+     每項：<b>名稱</b><span>計乜／唔計乜，幾時會變成要計</span>；全頁只放一個版本，其他章節用連結指返 #counts。
+     公屋等「一擁有就不符合」嘅規則：加第三欄 .mk-counts-col.out，.mk-counts-grid 加 n3。 -->
+<div class="mk-counts" id="counts">
+  <h2 class="mk-counts-h">甚麼要計、甚麼不用計？</h2>
+  <p class="mk-counts-sub">橙色是要計的，綠色是不用計的。</p>
+  <div class="mk-counts-jump mk-no-print"><a href="#counts-yes" class="yes">要計 ↓</a><a href="#counts-no" class="no">不用計 ↓</a></div>
+  <div class="mk-counts-grid">
+    <div class="mk-counts-col yes" id="counts-yes">
+      <div class="mk-counts-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div>
+      <h3 class="mk-counts-grp"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產（加起來的總值）</h3>
+      <ul><li><b>銀行存款、現金</b><span>港幣、外幣、定期都計。</span></li></ul>
+      <h3 class="mk-counts-grp"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息</h3>
+      <ul><li><b>工作收入</b><span>工資、兼職、自僱收入。</span></li></ul>
+    </div>
+    <div class="mk-counts-col no" id="counts-no">
+      <div class="mk-counts-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
+      <ul><li><b>保險的現金價值</b><span>有人壽、醫療、危疾保障的保單；退保或提取出來的錢就要計。</span></li></ul>
+    </div>
+  </div>
+  <p class="mk-counts-more mk-no-print">想把要計的加起來？<a href="#tools">用快速計算 →</a></p>
+</div>
+<!-- 多套規則對照（例如長者公屋＋長生津計算機）：
+<table class="mk-counts-table"><thead><tr><th>項目</th><th>長生津</th><th>公屋</th></tr></thead>
+<tbody><tr><td><b>儲蓄保險</b></td><td><span class="mk-counts-tag no">不用計</span></td><td><span class="mk-counts-tag yes">要計</span></td></tr></tbody></table> -->
