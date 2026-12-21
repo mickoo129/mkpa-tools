@@ -222,3 +222,11 @@ fix();new MutationObserver(function(){if(!q)q=requestAnimationFrame(fix);}).obse
       <div class="mk-ctx-c"><small>乙計劃</small><span class="mk-cp yes">要計</span><em>現金價值要計</em></div></div>
   </div>
 </div>
+
+<!-- 12. 指南數字（2026-12-22）：你的情況框、完整表；列印時打開 .mk-full -->
+<div class="mk-you" id="you_x"><div class="mk-you-k">按你揀的情況：<b>一般家庭・4 人</b><a href="#quick">改情況 ↑</a></div>
+  <div class="mk-you-v"><div><span>全家每月入息上限</span><b>$32,020</b><small>已扣強制性強積金供款</small></div><div><span>全家資產上限（加起來的總值）</span><b>$608,000</b></div></div></div>
+<details class="mk-full"><summary>看 1 至 10 人的完整限額表</summary>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="完整限額表，可左右捲動"><table>…<tr class="mk-you-row"><td>4 人<span class="mk-you-tag">你的情況</span></td>…</tr>…</table></div></details>
+<script>/* 列印時打開所有 .mk-full，印完還原 */
+(function(){var o=[];addEventListener("beforeprint",function(){o=[].slice.call(document.querySelectorAll("details.mk-full:not([open])"));o.forEach(function(d){d.open=true;});});addEventListener("afterprint",function(){o.forEach(function(d){d.open=false;});o=[];});})();</script>

@@ -318,6 +318,44 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
   .mk-cp{font-size:9pt;padding:0 6px;border-width:1px}
   .mk-ct-jump,.mk-ct-seg,.mk-ct-more{display:none!important}
 }
+/* ---- 指南數字點樣講（2026-12-22，公屋、長生津指南）：章節頭 .mk-chap、你的情況 .mk-you、完整表 .mk-full、倍數金額 .mk-x ---- */
+/* 章節頭：全闊淺色帶＋左邊章節色條＋大編號膠囊。用法：<div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>…</h2><p class="mk-chap-q">…？</p><p>…</p></div></div>
+   顏色跟章節（--c／--c-ink／--c-soft，冇就用深青綠） */
+.mk-chap{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:8px 20px!important;align-items:start;background:var(--c-soft,var(--mk-bg));border-left:8px solid var(--c,var(--mk-deep));border-radius:14px;padding:20px 24px;margin:0 0 28px!important}
+.mk-chap>.sec-no,.mk-chap .mk-chap-no{display:inline-block;margin:4px 0 0!important;padding:6px 14px!important;border:2px solid var(--c,var(--mk-deep))!important;border-radius:999px!important;background:#fff!important;color:var(--c-ink,var(--mk-deep))!important;font-size:16px!important;font-weight:900!important;letter-spacing:0!important;white-space:nowrap;line-height:1.3}
+.mk-chap h2{margin:0;color:var(--mk-deep);font-size:clamp(26px,3.2vw,34px);line-height:1.25}
+.mk-chap .mk-chap-q{margin:8px 0 0!important;font-size:18px!important;font-weight:700;color:var(--c-ink,var(--mk-deep))!important;max-width:none!important}
+.mk-chap p{color:var(--mk-ink)!important}
+@media (max-width:680px){.mk-chap{grid-template-columns:1fr!important;padding:16px 16px 16px 18px;border-left-width:6px}.mk-chap h2{font-size:24px}.mk-chap .mk-chap-q{font-size:17px!important}}
+@media print{.mk-chap{padding:6px 10px;margin:0 0 8px!important;border-left-width:4px}.mk-chap>.sec-no{font-size:9pt!important;padding:1px 8px!important}.mk-chap .mk-chap-q{font-size:10pt!important;margin-top:2px!important}}
+/* 你的情況：按頁頂揀咗嘅類別／人數，顯示「你」嘅數字；一定寫明係咩情況同「改情況」連結 */
+.mk-you{background:#fff;border:2px solid var(--mk-brand);border-radius:14px;padding:16px 20px;margin:0 0 16px}
+.mk-you-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;color:var(--mk-ink);margin:0 0 10px}
+.mk-you-k b{color:var(--mk-brand-ink);font-size:17px}
+.mk-you-k a{font-size:15px;font-weight:700;margin-left:auto}
+.mk-you-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}
+.mk-you-v>div{border-top:1px solid var(--mk-line);padding-top:8px}
+.mk-you-v span{display:block;font-size:15px;color:var(--mk-muted);line-height:1.4}
+.mk-you-v b{display:block;font-family:var(--mk-num,"Barlow","Noto Sans HK",system-ui,sans-serif);font-size:28px;line-height:1.2;color:var(--mk-deep)}
+.mk-you-v small{display:block;font-size:14px;color:var(--mk-muted);margin-top:2px}
+/* 頁頂揀情況嘅掣（冇現成揀法嘅指南用） */
+.mk-you-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.mk-you-pick>span{font-size:16px;font-weight:700;color:var(--mk-deep)}
+.mk-you-pick button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.mk-you-pick button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff}
+/* 完整表：預設摺埋；你嗰行亮起 */
+.mk-full{margin:12px 0 0}
+.mk-full>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--mk-deep);color:var(--mk-deep);font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+.mk-full>summary::-webkit-details-marker{display:none}
+.mk-full>summary::after{content:"▾";font-size:14px}
+.mk-full[open]>summary::after{content:"▴"}
+.mk-full[open]>summary{margin-bottom:12px}
+tr.mk-you-row>td{background:var(--mk-brand-soft)!important;font-weight:700;color:var(--mk-ink)}
+tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
+.mk-you-tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--mk-brand-ink);color:#fff;font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}
+/* 倍數旁邊嘅金額 */
+.mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
+@media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
