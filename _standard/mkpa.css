@@ -236,7 +236,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-pask-btn:hover{border-color:var(--mk-brand)}
 .mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
 /* ---- 要計／不用計一覽（2026 年 12 月，長生津指南長者試用後定）：社會福利工具講「邊啲計入息、邊啲計資產、邊啲唔使計」 ----
-   基本版 .mk-ct：左「要計」（分資產／每月入息）、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
+   基本版 .mk-ct：上下兩段 .mk-ct-sec（資產、每月入息），每段左「要計」、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
    橙色＝要計、綠色＝不用計（喺呢度唔代表人壽）；一定有字同 icon，唔淨靠顏色。字刻意大（長者）。 */
 .mk-ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
 .mk-ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
@@ -250,6 +250,13 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ct-head i{font-size:24px}
 .mk-ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
 .mk-ct-col.no .mk-ct-grp{color:var(--mk-brand-ink)}
+/* 上下兩段（2026-12-21 用家）：每段一個主題（資產／每月入息），段內左「要計」右「不用計」，相關嘅嘢並排 */
+.mk-ct-sec{margin-top:20px}
+.mk-ct-sec+.mk-ct-sec{margin-top:28px;padding-top:22px;border-top:2px solid var(--mk-line)}
+.mk-ct-sec-h{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.35;margin:0 0 10px;color:var(--mk-deep)}
+.mk-ct-sec-h i{font-size:22px}
+.mk-ct-sec-h small{font-size:16px;font-weight:400;color:var(--mk-muted)}
+.mk-ct-col .mk-ct-none{padding:10px 0;font-size:17px;color:var(--mk-muted)}
 .mk-ct-col ul{list-style:none;margin:0;padding:0}
 .mk-ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
 .mk-ct-col.no li{border-top-color:#CDEBDA}
@@ -260,7 +267,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ct-warn{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--mk-warn-soft);border-left:4px solid #D99A00;font-size:17px;line-height:1.6;color:var(--mk-ink)}
 .mk-ct-more{margin:16px 0 0;font-size:17px} .mk-ct-more a{font-weight:700}
 .mk-ct-jump{display:none;gap:10px;margin:0 0 14px}
-.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid}
+.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid var(--mk-deep);color:var(--mk-deep);background:#fff}
 .mk-ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
 .mk-ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
 .mk-ct-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -300,6 +307,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
   .mk-ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
   .mk-ct-head{font-size:13pt;padding:6px 12px;margin-bottom:0}
   .mk-ct-grp,.mk-ctx-grp{font-size:11pt;margin:8px 0 2px}
+  .mk-ct-sec{margin-top:8px;break-inside:auto} .mk-ct-sec+.mk-ct-sec{padding-top:6px;margin-top:8px} .mk-ct-sec-h{font-size:12pt;margin:0 0 4px}
   .mk-ct-col li{padding:2px 0;break-inside:avoid}
   .mk-ct-col li b,.mk-ctx-row>div:first-child b{font-size:10pt;line-height:1.3} .mk-ct-col li span,.mk-ctx-row>div:first-child span,.mk-ctx-c em{font-size:9pt;line-height:1.35;margin-top:0}
   .mk-ct-tag{font-size:8pt}
