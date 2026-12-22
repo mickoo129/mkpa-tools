@@ -1,0 +1,808 @@
+<!doctype html>
+<!--
+  MKPA 長篇指南範本（_standard/guide-template.html，2026-12-22）
+  新嘅長篇指南（例如公屋、長生津、居屋、公營醫療費用）一律由呢份開始，唔好抄其他工具。
+  用法：
+  1. 複製成新 repo 嘅 index.html；搜尋「【」，逐個換做工具自己嘅內容；示範數字（DEMO）全部換走。
+  2. 數字只放喺 <script> 開頭嘅常數（LIMITS 等），每個寫出處同適用日期；頁面數字全部由常數計，唔好喺 HTML 寫死。
+  3. 章節 section.ph + .c1….c8（按 1→8 次序），速查用 .c0（宏利綠）。頁頭分頁掣 .mk-tab.mk-cat-N 同章節顏色一樣。
+  4. 唔使嘅部分（要計／不用計一覽、計算機、完整表）成段刪走；有就跟標準寫法，唔好自己再整一套樣式。
+  5. CSS 第一段（MKPA 統一標準）係 _standard/mkpa.css 原文，同步標準時成段替換；第二段（長篇指南骨架）係指南共用，工具自己嘅樣式加喺最尾「【工具自己嘅樣式】」。
+-->
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【工具名稱】</title>
+<meta name="description" content="【一句描述】">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0E5E57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== MKPA 統一標準（由 _standard/mkpa.css 複製，修改請先改呢份再同步到各工具）===== */
+/* ===== MKPA 統一標準（由 _standard/mkpa.css 複製，修改請先改呢份再同步到各工具）===== */
+:root{
+  --mk-brand:#00A758; --mk-brand-fill:#008647; --mk-brand-ink:#00753E; --mk-brand-soft:#E6F6EE; --mk-brand-line:#B4E2C8;
+  --mk-deep:#0E5E57; --mk-ink:#1D2B2A; --mk-muted:#5B6B6A;
+  --mk-bg:#F6F9F8; --mk-surface:#FFFFFF; --mk-line:#E3E9E7;
+  --mk-warn:#8A5B00; --mk-warn-soft:#FFF5DC; --mk-danger:#C62828; --mk-danger-soft:#FDECEC;
+  --mk-sans:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+  --mk-num:"Barlow","Noto Sans HK",system-ui,sans-serif;
+  --mk-max:1320px;                        /* 內容最闊 */
+  --mk-gutter:clamp(16px,3vw,32px);       /* 兩邊留白：手機 16px → 桌面 32px */
+  /* 分類色盤：主色（圓點、色條、圖表）／ -ink 白底寫字 ／ -soft 淺底 */
+  --mk-cat-1:#3072D4; --mk-cat-1-ink:#2A66C2; --mk-cat-1-soft:#F1F5FC;   /* 1 醫療／住院 */
+  --mk-cat-2:#D86F35; --mk-cat-2-ink:#AC5322; --mk-cat-2-soft:#FCF5F1;   /* 2 人壽／身故 */
+  --mk-cat-3:#953CB3; --mk-cat-3-ink:#953CB3; --mk-cat-3-soft:#F8F1FA;   /* 3 危疾 */
+  --mk-cat-4:#158E92; --mk-cat-4-ink:#12787C; --mk-cat-4-soft:#EFF7F7;   /* 4 意外 */
+  --mk-cat-5:#C29323; --mk-cat-5-ink:#85651A; --mk-cat-5-soft:#FBF7F0;   /* 5 儲蓄／退休／強積金 */
+  --mk-cat-6:#CD486B; --mk-cat-6-ink:#C5365C; --mk-cat-6-soft:#FCF2F5;   /* 6 癌症 */
+  --mk-cat-7:#6F7377; --mk-cat-7-ink:#696D70; --mk-cat-7-soft:#F5F5F5;   /* 7 中性／其他 */
+  --mk-cat-8:#845C4A; --mk-cat-8-ink:#845C4A; --mk-cat-8-soft:#F6F4F2;   /* 8 後備 */
+}
+/* 分類 class：加喺元素上就用 var(--c) var(--c-ink) var(--c-soft) */
+.mk-cat-1{--c:var(--mk-cat-1);--c-ink:var(--mk-cat-1-ink);--c-soft:var(--mk-cat-1-soft)}
+.mk-cat-2{--c:var(--mk-cat-2);--c-ink:var(--mk-cat-2-ink);--c-soft:var(--mk-cat-2-soft)}
+.mk-cat-3{--c:var(--mk-cat-3);--c-ink:var(--mk-cat-3-ink);--c-soft:var(--mk-cat-3-soft)}
+.mk-cat-4{--c:var(--mk-cat-4);--c-ink:var(--mk-cat-4-ink);--c-soft:var(--mk-cat-4-soft)}
+.mk-cat-5{--c:var(--mk-cat-5);--c-ink:var(--mk-cat-5-ink);--c-soft:var(--mk-cat-5-soft)}
+.mk-cat-6{--c:var(--mk-cat-6);--c-ink:var(--mk-cat-6-ink);--c-soft:var(--mk-cat-6-soft)}
+.mk-cat-7{--c:var(--mk-cat-7);--c-ink:var(--mk-cat-7-ink);--c-soft:var(--mk-cat-7-soft)}
+.mk-cat-8{--c:var(--mk-cat-8);--c-ink:var(--mk-cat-8-ink);--c-soft:var(--mk-cat-8-soft)}
+.mk-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--c-soft);color:var(--c-ink);font-size:13px;font-weight:700}
+.mk-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c)}
+/* 版面外框：工具可以用自己嘅 class，但數值要一樣 */
+.mk-wrap{width:100%;max-width:calc(var(--mk-max) + 2 * var(--mk-gutter));margin:0 auto;padding-left:var(--mk-gutter);padding-right:var(--mk-gutter);box-sizing:border-box}
+/* 標題旁 icon */
+.mk-logo{width:32px;height:32px;flex:none;display:block}
+.mk-ecard{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:28px 0 0;padding:20px 22px;border-radius:14px;border:1px solid var(--mk-brand-line);background:var(--mk-brand-soft);font-family:var(--mk-sans);color:var(--mk-ink);text-align:left}
+.mk-ecard-txt{flex:1;min-width:200px}
+.mk-ecard-txt b{display:block;font-size:17px;font-weight:700;margin-bottom:2px;color:var(--mk-ink)}
+.mk-ecard-txt span{color:var(--mk-muted);font-size:14.5px;line-height:1.55}
+.mk-ecard-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--mk-brand-ink);color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important;white-space:nowrap}
+.mk-ecard-btn:hover{background:var(--mk-deep)}
+.mk-ecard-qr{display:none}
+.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans);text-wrap:balance} /* 手機唔好剩「版權所有。」一行（2026-12 Impeccable 評審）*/
+.mk-print-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mk-print-btn:hover{background:var(--mk-brand-soft)}
+.mk-print-head{display:none}
+/* 頁尾最後一行（版權行）：一律靠左，同上面電子名片隔 16px（2026-12 統一；MKPA 工具箱連結已經拎走）*/
+@media screen{.mk-copy{text-align:left!important;margin-top:16px!important;margin-bottom:0!important;padding-top:0!important;border-top:0!important;font-size:13px!important}}
+/* 列印保護提示（iPhone 主畫面 app 模式、app 內置瀏覽器唔支援列印時顯示） */
+.mk-printhelp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;width:min(440px,calc(100vw - 32px));background:#fff;color:var(--mk-ink);border:1px solid var(--mk-line);border-radius:14px;box-shadow:0 12px 32px -8px rgba(14,94,87,.35);padding:14px 16px;font-family:var(--mk-sans);font-size:14px;line-height:1.55}
+.mk-printhelp p{margin:0 0 10px}.mk-printhelp b{display:block;margin-bottom:2px;color:var(--mk-deep);font-size:15px}
+.mk-printhelp div{display:flex;gap:8px;justify-content:flex-end}
+.mk-printhelp button{font:inherit;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid var(--mk-brand);background:#fff;color:var(--mk-brand-ink)}
+.mk-printhelp .mk-printhelp-copy{background:var(--mk-brand-fill);border-color:var(--mk-brand-fill);color:#fff}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mk-no-print,.mk-print-btn,.mk-share-btn,.mk-toast,.mk-ecard-btn,.mk-printhelp{display:none!important}
+  .mk-header{position:static}
+  .mk-ecard{break-inside:avoid;padding:10px 14px;margin-top:14px}
+  .mk-ecard-qr{display:block}
+  .mk-ecard-qr svg{width:22mm;height:22mm;display:block}
+  .mk-ecard-txt span:after{content:"（掃描右方二維碼）"}
+  .mk-print-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--mk-brand);padding:0 0 5px;margin:0 0 10px;font-family:var(--mk-sans);color:var(--mk-muted);font-size:9pt}
+  .mk-print-head b{color:var(--mk-deep);font-size:11pt}
+}
+/* 頁頭：統一鎖住喺頂；第一行 icon + 工具名 + 按鈕 */
+/* 頁頭：深青綠底、白字（分頁掣擺法跟 claimsreport）；第一行 icon＋工具名 → 分頁掣（名右邊）→ 右邊按鈕；平板同手機分頁掣落第二行、左右捲 */
+.mk-header{position:sticky;top:0;z-index:50;background:var(--mk-deep);color:#fff;border-bottom:0}
+.mk-bar{display:flex;align-items:center;gap:16px;min-height:60px}
+.mk-title{display:flex;align-items:center;gap:10px;min-width:0;font-family:var(--mk-sans);font-weight:900;font-size:17px;white-space:nowrap;color:var(--mk-deep);text-decoration:none}
+.mk-title span{overflow:hidden;text-overflow:ellipsis}
+/* 工具名 + 細字簡介（兩行都擠喺 56px 頁頭入面） */
+.mk-name{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.2}
+.mk-sub{display:block;margin-top:2px;color:inherit;font-size:12px;font-weight:500;letter-spacing:0;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-header .mk-title,.mk-header .mk-name{color:#fff}
+.mk-header .mk-sub{color:#C9DDD8;opacity:1}
+/* 分頁掣／導覽：每粒加 .mk-tab 同 .mk-cat-N（或者自己設 --c、--c-ink）；選中嗰粒加 aria-current="page"（無障礙標準寫法；舊工具嘅 .on／.active／aria-selected／aria-pressed 樣式照支援） */
+.mk-tabs{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.mk-tabs::-webkit-scrollbar{display:none}
+.mk-tab{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 10px;border:0;border-radius:999px;background:none;color:#D7E7E3;font-family:var(--mk-sans);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:none}
+.mk-tab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35);margin:0}
+.mk-tab:hover{background:rgba(255,255,255,.1);color:#fff;text-decoration:none}
+/* 選中：白色膠囊、字用該分類文字色，色點保留分類色 */
+.mk-tab.on,.mk-tab.active,.mk-tab[aria-selected="true"],.mk-tab[aria-pressed="true"],.mk-tab[aria-current="page"]{background:#fff;color:var(--c-ink);font-weight:700}
+.mk-tab.on::before,.mk-tab.active::before,.mk-tab[aria-selected="true"]::before,.mk-tab[aria-pressed="true"]::before,.mk-tab[aria-current="page"]::before{box-shadow:none}
+/* 觸控裝置（手機、平板）：分頁掣最少 40px 高，長者唔易撳錯 */
+@media (pointer:coarse){.mk-tab{min-height:40px;padding:8px 12px}}
+/* 平板（包括 iPad 橫向 1024px）同手機（≤1279px）：分頁掣落第二行，一行過左右捲 */
+@media (max-width:1279px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title,.mk-bar>:first-child{flex:1 1 auto}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
+.mk-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+/* 分享呢個方案（同列印按鈕一樣樣式） */
+.mk-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mk-share-btn:hover{background:var(--mk-brand-soft)}
+.mk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;background:var(--mk-ink);color:#fff;font:600 14px/1.4 var(--mk-sans);padding:10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:calc(100vw - 32px)}
+/* 頁頭入面嘅掣：透明底、白字白框 */
+.mk-header .mk-share-btn,.mk-header .mk-print-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.mk-header .mk-share-btn:hover,.mk-header .mk-print-btn:hover{background:rgba(255,255,255,.12)}
+.mk-share-btn>.mk-long{margin-left:-6px} /* 抵銷 gap，令「分享呢個方案」連埋 */
+.mk-print-btn>.mk-long{margin-left:-2px} /* 「列印 / 存 PDF」保留一個空格 */
+/* 手機：按鈕字縮短（「分享」「列印」） */
+@media (max-width:480px){.mk-long{display:none}.mk-print-btn,.mk-share-btn{padding:0 10px}}
+/* ---- 重點表達（2026 年 12 月）：評級標籤、一眼總結卡、表格分色 ---- */
+/* 評級標籤：只用喺「保障夠唔夠」；r0 沒有保障、r1 非常低、r2 中等、r3 相對安全、r9 未填／未確認 */
+.mk-rate{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.mk-rate::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.mk-rate.r0{background:#D32F2F;color:#fff}
+.mk-rate.r1{background:#CC4800;color:#fff}
+.mk-rate.r2{background:#F9B800;color:#3B2A00}
+.mk-rate.r3{background:#9BD3A0;color:#14532D}
+.mk-rate.r9{background:#E2E6E5;color:#4A5756}
+/* 唔係「保障夠唔夠」嘅結果（例如合資格／接近上限／唔合資格）：同一個膠囊樣式，用好壞語意色 */
+.mk-rate.ok{background:#00753E;color:#fff}
+.mk-rate.warn{background:#F9B800;color:#3B2A00}
+.mk-rate.bad{background:#D32F2F;color:#fff}
+.mk-rate.info{background:#E2E6E5;color:#4A5756}
+/* 一眼總結卡：放喺結果同列印版頂，3–4 張；全部白底，左邊色條分項目（唔用深色卡，免得似比較高低） */
+.mk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.mk-kpi{position:relative;overflow:hidden;background:#fff;border:1px solid var(--mk-line);border-radius:12px;padding:10px 12px 11px 16px;break-inside:avoid}
+.mk-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--mk-brand))}
+.mk-kpi-t{font-size:12px;color:var(--mk-muted)}
+.mk-kpi-v{font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:28px;font-weight:700;line-height:1.15;margin-top:2px;color:var(--mk-ink)}
+.mk-kpi-v small{font-size:14px;font-weight:600;margin-left:2px}
+.mk-kpi-s{font-size:12px;color:var(--mk-muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* 手機：兩張一行 */
+@media (max-width:480px){.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-kpi{padding:8px 10px 9px 14px}.mk-kpi-v{font-size:22px}}
+/* 表格分色：<tr class="mk-row mk-cat-N">，第一格左邊分類色條、成行分類淺底 */
+tr.mk-row>td{background:var(--c-soft,#fff)}
+tr.mk-row>td:first-child{box-shadow:inset 5px 0 0 var(--c,var(--mk-brand))}
+/* 準備程度進度條：<div class="mk-meter"><i style="width:40%"></i></div> */
+.mk-meter{height:7px;border-radius:99px;background:#E7ECEB;overflow:hidden;min-width:60px}
+.mk-meter>i{display:block;height:100%;border-radius:99px;background:var(--c,var(--mk-brand))}
+/* ---- 細 icon（2026 年 12 月，取代 emoji）：單色線條，同工具 icon 一個風格 ----
+   用法：<i class="mk-ic-名" aria-hidden="true"></i>（一個 class 就得；喺 JS 字串入面可以唔加引號：<i class=mk-ic-名 aria-hidden=true></i>）；顏色跟文字（currentColor，標題入面即係標題色），表格分色行、總結卡入面自動用分類文字色。
+   圖形來自 Tabler Icons（MIT 授權，© Paweł Kuna，https://tabler.io/icons）。要加新 icon 去 _standard/make-mk-ic.py 加名再產生。 */
+[class^="mk-ic-"]{display:inline-block;font-style:normal;margin-right:.3em;width:1.1em;height:1.1em;flex:none;vertical-align:-.17em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--mk-brand-ink))}
+.mk-ic-first-aid-kit{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M4 10a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -8'/%3E%3Cpath d='M10 14h4'/%3E%3Cpath d='M12 12v4'/%3E%3C/svg%3E")}
+.mk-ic-heartbeat{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572'/%3E%3Cpath d='M3 13h2l2 3l2 -6l1 3h3'/%3E%3C/svg%3E")}
+.mk-ic-users-group{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1'/%3E%3Cpath d='M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M17 10h2a2 2 0 0 1 2 2v1'/%3E%3Cpath d='M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M3 13v-1a2 2 0 0 1 2 -2h2'/%3E%3C/svg%3E")}
+.mk-ic-bandage{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12l0 .01'/%3E%3Cpath d='M10 12l0 .01'/%3E%3Cpath d='M12 10l0 .01'/%3E%3Cpath d='M12 14l0 .01'/%3E%3Cpath d='M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7'/%3E%3C/svg%3E")}
+.mk-ic-cash{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3'/%3E%3Cpath d='M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8'/%3E%3Cpath d='M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3C/svg%3E")}
+.mk-ic-pig-money{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 11v.01'/%3E%3Cpath d='M5.173 8.378a3 3 0 1 1 4.656 -1.377'/%3E%3Cpath d='M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3'/%3E%3C/svg%3E")}
+.mk-ic-trending-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6 -6l4 4l8 -8'/%3E%3Cpath d='M14 7l7 0l0 7'/%3E%3C/svg%3E")}
+.mk-ic-trending-down{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l6 6l4 -4l8 8'/%3E%3Cpath d='M21 10l0 7l-7 0'/%3E%3C/svg%3E")}
+.mk-ic-ribbon-health{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 21s9.286 -9.841 9.286 -13.841a3.864 3.864 0 0 0 -1.182 -3.008a4.13 4.13 0 0 0 -3.104 -1.144a4.13 4.13 0 0 0 -3.104 1.143a3.864 3.864 0 0 0 -1.182 3.01c0 4 9.286 13.84 9.286 13.84'/%3E%3C/svg%3E")}
+.mk-ic-circle-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M9 12h6'/%3E%3Cpath d='M12 9v6'/%3E%3C/svg%3E")}
+.mk-ic-route{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4'/%3E%3Cpath d='M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5'/%3E%3C/svg%3E")}
+.mk-ic-shield-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06'/%3E%3Cpath d='M15 19l2 2l4 -4'/%3E%3C/svg%3E")}
+.mk-ic-search{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/%3E%3Cpath d='M21 21l-6 -6'/%3E%3C/svg%3E")}
+.mk-ic-cloud-storm{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1'/%3E%3Cpath d='M13 14l-2 4l3 0l-2 4'/%3E%3C/svg%3E")}
+.mk-ic-bucket{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a8 4 0 1 0 16 0a8 4 0 1 0 -16 0'/%3E%3Cpath d='M4 7c0 .664 .088 1.324 .263 1.965l2.737 10.035c.5 1.5 2.239 2 5 2s4.5 -.5 5 -2c.333 -1 1.246 -4.345 2.737 -10.035a7.45 7.45 0 0 0 .263 -1.965'/%3E%3C/svg%3E")}
+.mk-ic-triangle{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0'/%3E%3C/svg%3E")}
+.mk-ic-target{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'/%3E%3Cpath d='M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'/%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'/%3E%3C/svg%3E")}
+.mk-ic-trophy{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21l8 0'/%3E%3Cpath d='M12 17l0 4'/%3E%3Cpath d='M7 4l10 0'/%3E%3Cpath d='M17 4v8a5 5 0 0 1 -10 0v-8'/%3E%3Cpath d='M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3C/svg%3E")}
+.mk-ic-building-bank{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l18 0'/%3E%3Cpath d='M3 10l18 0'/%3E%3Cpath d='M5 6l7 -3l7 3'/%3E%3Cpath d='M4 10l0 11'/%3E%3Cpath d='M20 10l0 11'/%3E%3Cpath d='M8 14l0 3'/%3E%3Cpath d='M12 14l0 3'/%3E%3Cpath d='M16 14l0 3'/%3E%3C/svg%3E")}
+.mk-ic-gift{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2'/%3E%3Cpath d='M12 8l0 13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E")}
+.mk-ic-receipt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2'/%3E%3C/svg%3E")}
+.mk-ic-scale{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 20l10 0'/%3E%3Cpath d='M6 6l6 -1l6 1'/%3E%3Cpath d='M12 3l0 17'/%3E%3Cpath d='M9 12l-3 -6l-3 6a3 3 0 0 0 6 0'/%3E%3Cpath d='M21 12l-3 -6l-3 6a3 3 0 0 0 6 0'/%3E%3C/svg%3E")}
+.mk-ic-world{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M3.6 9h16.8'/%3E%3Cpath d='M3.6 15h16.8'/%3E%3Cpath d='M11.5 3a17 17 0 0 0 0 18'/%3E%3Cpath d='M12.5 3a17 17 0 0 1 0 18'/%3E%3C/svg%3E")}
+.mk-ic-chart-bar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6'/%3E%3Cpath d='M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10'/%3E%3Cpath d='M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14'/%3E%3Cpath d='M4 20h14'/%3E%3C/svg%3E")}
+.mk-ic-circle-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'/%3E%3Cpath d='M9 12l2 2l4 -4'/%3E%3C/svg%3E")}
+.mk-ic-coins{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3'/%3E%3Cpath d='M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4'/%3E%3Cpath d='M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598'/%3E%3Cpath d='M3 6v10c0 .888 .772 1.45 2 2'/%3E%3Cpath d='M3 11c0 .888 .772 1.45 2 2'/%3E%3C/svg%3E")}
+.mk-ic-home{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l-2 0l9 -9l9 9l-2 0'/%3E%3Cpath d='M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7'/%3E%3Cpath d='M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6'/%3E%3C/svg%3E")}
+.mk-ic-cake{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h18v-8a3 3 0 0 0 -3 -3h-12a3 3 0 0 0 -3 3v8'/%3E%3Cpath d='M3 14.803c.312 .135 .654 .204 1 .197a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1c.35 .007 .692 -.062 1 -.197'/%3E%3Cpath d='M12 4l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737'/%3E%3C/svg%3E")}
+.mk-ic-id{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -10'/%3E%3Cpath d='M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 8l2 0'/%3E%3Cpath d='M15 12l2 0'/%3E%3Cpath d='M7 16l10 0'/%3E%3C/svg%3E")}
+.mk-ic-wallet{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12'/%3E%3Cpath d='M20 12v4h-4a2 2 0 0 1 0 -4h4'/%3E%3C/svg%3E")}
+.mk-ic-map-pin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3Cpath d='M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0'/%3E%3C/svg%3E")}
+.mk-ic-hourglass{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 7h11'/%3E%3Cpath d='M6.5 17h11'/%3E%3Cpath d='M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1'/%3E%3Cpath d='M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1'/%3E%3C/svg%3E")}
+.mk-ic-list-details{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5h8'/%3E%3Cpath d='M13 9h5'/%3E%3Cpath d='M13 15h8'/%3E%3Cpath d='M13 19h5'/%3E%3Cpath d='M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4'/%3E%3Cpath d='M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4'/%3E%3C/svg%3E")}
+.mk-ic-bulb{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7'/%3E%3Cpath d='M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3'/%3E%3Cpath d='M9.7 17l4.6 0'/%3E%3C/svg%3E")}
+.mk-ic-calculator{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14'/%3E%3Cpath d='M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1'/%3E%3Cpath d='M8 14l0 .01'/%3E%3Cpath d='M12 14l0 .01'/%3E%3Cpath d='M16 14l0 .01'/%3E%3Cpath d='M8 17l0 .01'/%3E%3Cpath d='M12 17l0 .01'/%3E%3Cpath d='M16 17l0 .01'/%3E%3C/svg%3E")}
+.mk-ic-chart-pie{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8'/%3E%3Cpath d='M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5'/%3E%3C/svg%3E")}
+.mk-ic-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12'/%3E%3Cpath d='M16 3v4'/%3E%3Cpath d='M8 3v4'/%3E%3Cpath d='M4 11h16'/%3E%3C/svg%3E")}
+.mk-ic-building{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l18 0'/%3E%3Cpath d='M9 8l1 0'/%3E%3Cpath d='M9 12l1 0'/%3E%3Cpath d='M9 16l1 0'/%3E%3Cpath d='M14 8l1 0'/%3E%3Cpath d='M14 12l1 0'/%3E%3Cpath d='M14 16l1 0'/%3E%3Cpath d='M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16'/%3E%3C/svg%3E")}
+.mk-ic-sort-descending{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l9 0'/%3E%3Cpath d='M4 12l7 0'/%3E%3Cpath d='M4 18l7 0'/%3E%3Cpath d='M15 15l3 3l3 -3'/%3E%3Cpath d='M18 6l0 12'/%3E%3C/svg%3E")}
+.mk-ic-table{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='M10 3v18'/%3E%3C/svg%3E")}
+.mk-ic-pin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4'/%3E%3Cpath d='M9 15l-4.5 4.5'/%3E%3Cpath d='M14.5 4l5.5 5.5'/%3E%3C/svg%3E")}
+.mk-ic-info-circle{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M12 9h.01'/%3E%3Cpath d='M11 12h1v4h1'/%3E%3C/svg%3E")}
+.mk-ic-ambulance{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5'/%3E%3Cpath d='M6 10h4m-2 -2v4'/%3E%3C/svg%3E")}
+.mk-ic-building-hospital{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l18 0'/%3E%3Cpath d='M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16'/%3E%3Cpath d='M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4'/%3E%3Cpath d='M10 9l4 0'/%3E%3Cpath d='M12 7l0 4'/%3E%3C/svg%3E")}
+.mk-ic-stethoscope{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1'/%3E%3Cpath d='M8 15a6 6 0 1 0 12 0v-3'/%3E%3Cpath d='M11 3v2'/%3E%3Cpath d='M6 3v2'/%3E%3Cpath d='M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3C/svg%3E")}
+.mk-ic-briefcase{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9'/%3E%3Cpath d='M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M12 12l0 .01'/%3E%3Cpath d='M3 13a20 20 0 0 0 18 0'/%3E%3C/svg%3E")}
+.mk-ic-shopping-cart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M17 17h-11v-14h-2'/%3E%3Cpath d='M6 5l14 1l-1 7h-13'/%3E%3C/svg%3E")}
+.mk-ic-thumb-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3'/%3E%3C/svg%3E")}
+.mk-ic-chart-line{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19l16 0'/%3E%3Cpath d='M4 15l4 -6l4 2l4 -5l4 4'/%3E%3C/svg%3E")}
+/* ---- 無障礙（2026 年 12 月，WCAG 2.1 AA） ---- */
+/* 頁頭工具名可以係 <h1 class="mk-name">（內容冇 <h1> 嘅工具），樣式同 <span> 一樣 */
+:where(h1).mk-name{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;letter-spacing:inherit}
+/* 鍵盤 focus：掣、連結、可捲動框等用 2px 深綠外框；深色頁頭／頁尾入面用白色 */
+:focus-visible{outline:2px solid var(--mk-brand-ink);outline-offset:2px}
+.mk-header :focus-visible,.mk-footer :focus-visible{outline-color:#fff}
+.mk-tabs :focus-visible{outline-offset:-2px} /* 分頁列會左右捲動（overflow），外框畫入面先唔會被切走 */
+/* 已選中嘅分頁掣係白色膠囊，白色外框睇唔到，改用該分頁文字色 */
+.mk-tab.on:focus-visible,.mk-tab.active:focus-visible,.mk-tab[aria-selected="true"]:focus-visible,.mk-tab[aria-pressed="true"]:focus-visible,.mk-tab[aria-current="page"]:focus-visible{outline-color:var(--c-ink)}
+/* 輸入欄、下拉選單：唔用外框，邊轉宏利綠再加一圈內邊（共 2px，喺框入面，唔算陰影） */
+/* 輸入框提示字最少 4.5:1（2026-12 Impeccable 評審）；工具唔好改淡 */
+::placeholder{color:#6B7877;opacity:1}
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
+/* 上限對照條（2026 年 12 月）：「你的數字 vs 上限」結果（長生津、公屋、富戶等）。
+   <div class="mk-limit ok|warn|bad"><div class="mk-limit-h"><span class="mk-limit-k">資產</span><span class="mk-limit-v"><b>$520,000</b>／上限 $590,000</span></div>
+   <div class="mk-limit-bar"><i style="width:88%"></i></div><div class="mk-limit-gap">仍有 $70,000</div></div>
+   ok：上限 90% 以下；warn：90%–100%（接近上限）；bad：超出。數字同「仍有／超出」一定要寫，唔可以只靠條同顏色。 */
+.mk-limit{margin:10px 0;--lc:var(--mk-brand);--lt:var(--mk-brand-ink)}
+.mk-limit.warn{--lc:#D99A00;--lt:var(--mk-warn)}
+.mk-limit.bad{--lc:var(--mk-danger);--lt:var(--mk-danger)}
+.mk-limit-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:14px}
+.mk-limit-k{font-weight:700;color:var(--mk-ink)}
+.mk-limit-v{color:var(--mk-muted);font-variant-numeric:tabular-nums}
+.mk-limit-v b{color:var(--mk-ink);font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:16px}
+.mk-limit-bar{height:10px;border-radius:99px;background:#E7ECEB;overflow:hidden;margin:6px 0 4px}
+.mk-limit-bar>i{display:block;height:100%;border-radius:99px;background:var(--lc);min-width:4px}
+.mk-limit-gap{font-size:14px;font-weight:700;color:var(--lt)}
+/* 分級條：結果有幾級（例如富戶 2.5／3.5／4.5 倍、遷出）。每段 <span style="flex:N" class="lv0…lv4">，選中加 .on；
+   <b class="mk-tiers-pin" style="left:43%">你在這裡</b>；下面 .mk-tiers-lab 每格同一個 flex，寫級別名同起點（<i> 包住數字，手機用「5.2 萬」咁短）。 */
+.mk-tiers{position:relative;padding-top:26px;margin:10px 0}
+.mk-tiers-bar,.mk-tiers-lab{display:flex;gap:2px}
+.mk-tiers-bar>span{height:12px;opacity:.35}
+.mk-tiers-bar>span:first-child{border-radius:99px 0 0 99px}.mk-tiers-bar>span:last-child{border-radius:0 99px 99px 0}
+.mk-tiers-bar>span.on{opacity:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.mk-tiers .lv0{background:var(--mk-brand)}.mk-tiers .lv1{background:#E8B931}.mk-tiers .lv2{background:#D99A00}.mk-tiers .lv3{background:#E0624F}.mk-tiers .lv4{background:var(--mk-danger)}
+.mk-tiers-pin{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--mk-ink);white-space:nowrap;background:#fff;border:1px solid var(--mk-line);border-radius:6px;padding:0 6px;line-height:20px}
+.mk-tiers-pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--mk-ink)}
+.mk-tiers-lab>span{font-size:12px;line-height:1.35;color:var(--mk-muted);padding-top:4px;min-width:0;overflow-wrap:anywhere}
+.mk-tiers-lab>span.on{color:var(--mk-ink);font-weight:700}
+.mk-tiers-lab>span>i{font-style:normal;white-space:nowrap;font-family:"Barlow","Noto Sans HK",system-ui,sans-serif}
+@media print{.mk-limit-bar,.mk-tiers-bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 按客人情況列印（2026 年 12 月）：.mk-print-case 列印版頂寫「列印情況」；.mk-pask 係「想印哪一份？」對話框（mkPrintAsk） */
+.mk-print-case{display:none}
+@media print{.mk-print-case:not(:empty){display:block;margin:0 0 12px;padding:7px 12px;border:1px solid #CFD8D6;border-left:4px solid var(--mk-brand);border-radius:6px;font-size:10.5pt;line-height:1.5;color:var(--mk-ink);break-inside:avoid}.mk-print-case b{color:var(--mk-deep)}.mk-pask{display:none!important}}
+.mk-pask{border:0;border-radius:14px;padding:20px;width:min(420px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(0,0,0,.22);color:var(--mk-ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+.mk-pask::backdrop{background:rgba(14,30,28,.45)}
+.mk-pask h2{margin:0 0 12px;font-size:18px;color:var(--mk-deep)}
+.mk-pask-btn{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;border:1px solid var(--mk-line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--mk-ink);cursor:pointer;min-height:44px}
+.mk-pask-btn small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--mk-muted)}
+.mk-pask-btn.on{border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-pask-btn:hover{border-color:var(--mk-brand)}
+.mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
+/* ---- 要計／不用計一覽（2026 年 12 月，長生津指南長者試用後定）：社會福利工具講「邊啲計入息、邊啲計資產、邊啲唔使計」 ----
+   基本版 .mk-ct：上下兩段 .mk-ct-sec（資產、每月入息），每段左「要計」、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
+   橙色＝要計、綠色＝不用計（喺呢度唔代表人壽）；一定有字同 icon，唔淨靠顏色。字刻意大（長者）。 */
+.mk-ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
+.mk-ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
+.mk-ct-sub{font-size:18px;line-height:1.6;color:var(--mk-ink);margin:0 0 16px}
+.mk-ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.mk-ct-col{border-radius:14px;padding:0 20px 14px;border:2px solid}
+.mk-ct-col.yes{border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-col.no{border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-head{display:flex;align-items:center;gap:10px;margin:0 -20px 4px;padding:12px 20px;font-size:24px;font-weight:900;color:#fff;border-radius:11px 11px 0 0}
+.mk-ct-col.yes .mk-ct-head{background:var(--mk-cat-2-ink)} .mk-ct-col.no .mk-ct-head{background:var(--mk-brand-ink)}
+.mk-ct-head i{font-size:24px}
+.mk-ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
+.mk-ct-col.no .mk-ct-grp{color:var(--mk-brand-ink)}
+/* 上下兩段（2026-12-21 用家）：每段一個主題（資產／每月入息），段內左「要計」右「不用計」，相關嘅嘢並排 */
+.mk-ct-sec{margin-top:20px}
+.mk-ct-sec+.mk-ct-sec{margin-top:28px;padding-top:22px;border-top:2px solid var(--mk-line)}
+.mk-ct-sec-h{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.35;margin:0 0 10px;color:var(--mk-deep)}
+.mk-ct-sec-h i{font-size:22px}
+.mk-ct-sec-h small{font-size:16px;font-weight:400;color:var(--mk-muted)}
+.mk-ct-col .mk-ct-none{padding:10px 0;font-size:17px;color:var(--mk-muted)}
+.mk-ct-col ul{list-style:none;margin:0;padding:0}
+.mk-ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
+.mk-ct-col.no li{border-top-color:#CDEBDA}
+.mk-ct-col li:first-child{border-top:0}
+.mk-ct-col li b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ct-col li span{display:block;font-size:17px;line-height:1.6;color:var(--mk-ink);margin-top:2px}
+.mk-ct-tag,.mk-ct-col li .mk-ct-tag{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.5;background:#fff;color:var(--mk-deep);border:1px solid var(--mk-line);white-space:nowrap}
+.mk-ct-warn{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--mk-warn-soft);border-left:4px solid #D99A00;font-size:17px;line-height:1.6;color:var(--mk-ink)}
+.mk-ct-more{margin:16px 0 0;font-size:17px} .mk-ct-more a{font-weight:700}
+.mk-ct-jump{display:none;gap:10px;margin:0 0 14px}
+.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid var(--mk-deep);color:var(--mk-deep);background:#fff}
+.mk-ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mk-ct-seg button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.mk-ct-seg button[aria-pressed="true"]{background:var(--mk-deep);border-color:var(--mk-deep);color:#fff}
+@media (max-width:860px){.mk-ct-jump{display:flex}.mk-ct-grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .mk-ct{padding:18px 14px;margin-top:22px}
+  .mk-ct-h{font-size:23px} .mk-ct-sub{font-size:17px}
+  .mk-ct-col{padding:0 14px 10px} .mk-ct-head{margin:0 -14px 4px;padding:12px 14px;font-size:22px}
+  .mk-ct-col li b{font-size:18px} .mk-ct-col li span{font-size:16px}
+}
+/* 對照版：每行一項，右邊兩格（例如長生津｜公屋），每格一粒膠囊＋一句 */
+.mk-ctx-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:18px 0 6px;color:var(--mk-deep)}
+.mk-ctx-hd,.mk-ctx-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.mk-ctx-hd{padding:8px 0;border-bottom:2px solid var(--mk-deep);font-size:17px;font-weight:900;color:var(--mk-deep)}
+.mk-ctx-row{padding:12px 0;border-bottom:1px solid var(--mk-line)}
+.mk-ctx-row>div:first-child b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ctx-row>div:first-child span{display:block;font-size:16px;line-height:1.55;color:var(--mk-muted);margin-top:2px}
+.mk-ctx-c em{display:block;font-style:normal;font-size:16px;line-height:1.55;color:var(--mk-ink);margin-top:4px}
+.mk-ctx-c small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;font-size:14px;font-weight:700;color:var(--mk-muted)} /* 闊畫面靠表頭，讀屏軟件照讀 */
+.mk-cp{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;font-size:16px;font-weight:900;line-height:1.5;border:2px solid;white-space:nowrap}
+.mk-cp.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-cp.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-cp.part{color:#5A4300;border-color:#D99A00;background:var(--mk-warn-soft)}
+.mk-cp.bad{color:#fff;border-color:var(--mk-danger);background:var(--mk-danger)}
+.mk-cp.na{color:var(--mk-muted);border-color:var(--mk-line);background:#fff}
+@media (max-width:680px){
+  .mk-ctx-hd{display:none}
+  .mk-ctx-row{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .mk-ctx-row>div:first-child{grid-column:1/-1}
+  .mk-ctx-c small{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block}
+}
+@media print{
+  .mk-ct{border:0;padding:0;margin:10px 0 0}
+  .mk-ct-h{font-size:15pt} .mk-ct-sub{font-size:10pt;margin-bottom:8px}
+  .mk-ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .mk-ct-head{font-size:13pt;padding:6px 12px;margin-bottom:0}
+  .mk-ct-grp,.mk-ctx-grp{font-size:11pt;margin:8px 0 2px}
+  .mk-ct-sec{margin-top:8px;break-inside:auto} .mk-ct-sec+.mk-ct-sec{padding-top:6px;margin-top:8px} .mk-ct-sec-h{font-size:12pt;margin:0 0 4px}
+  .mk-ct-col li{padding:2px 0;break-inside:avoid}
+  .mk-ct-col li b,.mk-ctx-row>div:first-child b{font-size:10pt;line-height:1.3} .mk-ct-col li span,.mk-ctx-row>div:first-child span,.mk-ctx-c em{font-size:9pt;line-height:1.35;margin-top:0}
+  .mk-ct-tag{font-size:8pt}
+  .mk-ct-warn{font-size:9pt;padding:6px 10px}
+  .mk-ctx-hd{display:grid!important;font-size:10pt;padding:3px 0}
+  .mk-ctx-row{grid-template-columns:1.1fr 1fr 1fr!important;padding:4px 0;break-inside:avoid}
+  .mk-ctx-row>div:first-child{grid-column:auto!important}
+  .mk-cp{font-size:9pt;padding:0 6px;border-width:1px}
+  .mk-ct-jump,.mk-ct-seg,.mk-ct-more{display:none!important}
+}
+/* ---- 指南數字點樣講（2026-12-22，公屋、長生津指南）：章節頭 .mk-chap、你的情況 .mk-you、完整表 .mk-full、倍數金額 .mk-x ---- */
+/* 章節頭：全闊淺色帶＋左邊章節色條＋大編號膠囊。用法：<div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>…</h2><p class="mk-chap-q">…？</p><p>…</p></div></div>
+   顏色跟章節（--c／--c-ink／--c-soft，冇就用深青綠） */
+.mk-chap{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:8px 20px!important;align-items:start;background:var(--c-soft,var(--mk-bg));border-left:8px solid var(--c,var(--mk-deep));border-radius:14px;padding:20px 24px;margin:0 0 28px!important}
+.mk-chap>.sec-no,.mk-chap .mk-chap-no{display:inline-block;margin:4px 0 0!important;padding:6px 14px!important;border:2px solid var(--c,var(--mk-deep))!important;border-radius:999px!important;background:#fff!important;color:var(--c-ink,var(--mk-deep))!important;font-size:16px!important;font-weight:900!important;letter-spacing:0!important;white-space:nowrap;line-height:1.3}
+.mk-chap h2{margin:0;color:var(--mk-deep);font-size:clamp(26px,3.2vw,34px);line-height:1.25}
+.mk-chap .mk-chap-q{margin:8px 0 0!important;font-size:18px!important;font-weight:700;color:var(--c-ink,var(--mk-deep))!important;max-width:none!important}
+.mk-chap p{color:var(--mk-ink)!important}
+@media (max-width:680px){.mk-chap{grid-template-columns:1fr!important;padding:16px 16px 16px 18px;border-left-width:6px}.mk-chap h2{font-size:24px}.mk-chap .mk-chap-q{font-size:17px!important}}
+@media print{.mk-chap{padding:6px 10px;margin:0 0 8px!important;border-left-width:4px}.mk-chap>.sec-no{font-size:9pt!important;padding:1px 8px!important}.mk-chap .mk-chap-q{font-size:10pt!important;margin-top:2px!important}}
+/* 你的情況：按頁頂揀咗嘅類別／人數，顯示「你」嘅數字；一定寫明係咩情況同「改情況」連結 */
+.mk-you{background:#fff;border:2px solid var(--mk-brand);border-radius:14px;padding:16px 20px;margin:0 0 16px}
+.mk-you-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;color:var(--mk-ink);margin:0 0 10px}
+.mk-you-k b{color:var(--mk-brand-ink);font-size:17px}
+.mk-you-k a{font-size:15px;font-weight:700;margin-left:auto}
+.mk-you-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}
+.mk-you-v>div{border-top:1px solid var(--mk-line);padding-top:8px}
+.mk-you-v span{display:block;font-size:15px;color:var(--mk-muted);line-height:1.4}
+.mk-you-v b{display:block;font-family:var(--mk-num,"Barlow","Noto Sans HK",system-ui,sans-serif);font-size:28px;line-height:1.2;color:var(--mk-deep)}
+.mk-you-v small{display:block;font-size:14px;color:var(--mk-muted);margin-top:2px}
+/* 頁頂揀情況嘅掣（冇現成揀法嘅指南用） */
+.mk-you-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.mk-you-pick>span{font-size:16px;font-weight:700;color:var(--mk-deep)}
+.mk-you-pick button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.mk-you-pick button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff}
+/* 完整表：預設摺埋；你嗰行亮起 */
+.mk-full{margin:12px 0 0}
+.mk-full>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--mk-deep);color:var(--mk-deep);font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+.mk-full>summary::-webkit-details-marker{display:none}
+.mk-full>summary::after{content:"▾";font-size:14px}
+.mk-full[open]>summary::after{content:"▴"}
+.mk-full[open]>summary{margin-bottom:12px}
+tr.mk-you-row>td{background:var(--mk-brand-soft)!important;font-weight:700;color:var(--mk-ink)}
+tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
+.mk-you-tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--mk-brand-ink);color:#fff;font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}
+/* 倍數旁邊嘅金額 */
+.mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
+@media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
+/* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
+/* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
+h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
+/* 表格格、列表、標籤（通常得一兩行）：一樣平均分行；新版 Chrome／Safari 支援，舊機照舊顯示 */
+li,dd,dt,td,th,summary,label,button{text-wrap:balance}
+/* 長段落：避免最後一行得一兩隻字（短段落由「排版」script 加 .mk-balance） */
+p,blockquote{text-wrap:pretty}
+/* 分頁掣、評級膠囊唔摺行；.mk-nb 包住一段唔想拆開嘅字（例如「HD274A（2026 年 3 月）」） */
+.mk-tab,.mk-rate,.mk-nb{white-space:nowrap}
+/* ===== MKPA 統一標準 完 ===== */
+/* ===== MKPA 統一標準 完 ===== */
+
+/* ===== 長篇指南骨架（_standard/guide-template.html；所有指南共用，改要先改範本） ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mk-bg);color:var(--mk-ink);font-family:var(--mk-sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--mk-brand-ink)}
+main :is(p,li,td) a:not([class]){text-decoration:underline;text-underline-offset:2px}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+.wrap{max-width:calc(var(--mk-max,1320px) + 2 * var(--mk-gutter));margin:0 auto;padding:0 var(--mk-gutter)}
+.num,.mk-you-v b{font-variant-numeric:tabular-nums}
+/* 章節顏色：.c0 速查（宏利綠），.c1….c8 按次序 */
+.c0{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);--c-soft:var(--mk-brand-soft)}
+.c1{--c:var(--mk-cat-1);--c-ink:var(--mk-cat-1-ink);--c-soft:var(--mk-cat-1-soft)}
+.c2{--c:var(--mk-cat-2);--c-ink:var(--mk-cat-2-ink);--c-soft:var(--mk-cat-2-soft)}
+.c3{--c:var(--mk-cat-3);--c-ink:var(--mk-cat-3-ink);--c-soft:var(--mk-cat-3-soft)}
+.c4{--c:var(--mk-cat-4);--c-ink:var(--mk-cat-4-ink);--c-soft:var(--mk-cat-4-soft)}
+.c5{--c:var(--mk-cat-5);--c-ink:var(--mk-cat-5-ink);--c-soft:var(--mk-cat-5-soft)}
+.c6{--c:var(--mk-cat-6);--c-ink:var(--mk-cat-6-ink);--c-soft:var(--mk-cat-6-soft)}
+.c7{--c:var(--mk-cat-7);--c-ink:var(--mk-cat-7-ink);--c-soft:var(--mk-cat-7-soft)}
+.c8{--c:var(--mk-cat-8);--c-ink:var(--mk-cat-8-ink);--c-soft:var(--mk-cat-8-soft)}
+/* 大標題 */
+.hero{padding:40px 0 28px}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:900;color:var(--mk-deep);letter-spacing:-.01em}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:var(--mk-ink);max-width:720px;margin:12px 0 0}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--mk-brand-fill);background:var(--mk-brand-fill);color:#fff;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink)}
+.btn.ghost{background:#fff;color:var(--mk-brand-ink)}
+.meta-row{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:14px;color:var(--mk-muted)}
+/* 章節：白色同淺灰白交替；章節頭用標準 .mk-chap */
+section.ph{padding:48px 0 52px}
+section.ph:nth-of-type(odd){background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+.sec-head{margin-bottom:24px}
+.sec-no{display:inline-block;justify-self:start;align-self:start;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--c-ink,var(--mk-brand-ink));color:#fff;white-space:nowrap}
+.sec-head h2{font-size:clamp(26px,3.4vw,34px);color:var(--mk-deep)}
+.sec-head p{color:var(--mk-muted);margin:8px 0 0;max-width:760px}
+h3.block{font-size:21px;color:var(--mk-deep);margin:32px 0 12px}
+/* 卡、格、列表 */
+.card{background:#fff;border:1px solid var(--mk-line);border-radius:16px;padding:22px 24px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:10px 0 10px 28px;border-top:1px solid var(--mk-line)}
+.checks li:first-child{border-top:0}
+.checks li::before{content:"";position:absolute;left:3px;top:19px;width:11px;height:6px;border-left:2px solid var(--mk-brand-ink);border-bottom:2px solid var(--mk-brand-ink);transform:rotate(-45deg)}
+.checks li span{display:block;color:var(--mk-muted);font-size:15px}
+.note{border-left:4px solid var(--mk-brand);background:var(--mk-brand-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0}
+.note.warn{border-color:#E0A100;background:var(--mk-warn-soft)}
+.note p{margin:0}
+/* 表格 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--mk-line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 16px;text-align:right;border-bottom:1px solid var(--mk-line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--mk-deep);color:#fff;font-size:14px;font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+.tnote{font-size:14px;color:var(--mk-muted);margin-top:10px}
+/* 步驟 */
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps>li{position:relative;padding:0 0 24px 54px}
+.steps>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--mk-brand-fill);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps h3{font-size:18px;padding-top:5px}
+.steps p{margin:4px 0 0}
+/* 常見問題 */
+.faq details{background:#fff;border:1px solid var(--mk-line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";float:right;color:var(--mk-brand-ink)}
+.faq details[open] summary::after{content:"－"}
+.faq details>div{padding:0 20px 16px}
+/* 速查揀掣、輸入欄（輸入欄唔加陰影：灰邊，focus 綠邊＋內邊） */
+.pick-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:15px;font-weight:700}
+.field .hint{font-size:14px;color:var(--mk-muted)}
+input[type=number],select{font:inherit;font-size:17px;min-height:44px;padding:8px 12px;border:1px solid var(--mk-line);border-radius:10px;background:#fff;color:var(--mk-ink);max-width:320px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
+.result{margin-top:18px}
+/* 頁尾 */
+.mk-footer{margin-top:56px;padding:32px 0 40px;background:var(--mk-deep);color:#E6F1EF;box-shadow:0 0 0 100vmax var(--mk-deep);clip-path:inset(0 -100vmax)}
+.mk-footer a{color:#fff}
+.mk-footer .disc{font-size:14px;opacity:.9;max-width:860px}
+.mk-footer .mk-copy{color:#CFE3DF}
+@media (max-width:760px){
+  .grid2{grid-template-columns:1fr}
+  section.ph{padding:36px 0 40px}
+  .hero{padding:24px 0 20px}
+}
+/* 列印：只印客人情況（body.mk-print-only）時，冇 .po 嘅章節收起 */
+@media print{
+  section.ph,section.ph:nth-of-type(odd){background:none;box-shadow:none;clip-path:none;padding:12px 0}
+  .hero .go,.pick-row,.faq summary::after{display:none!important}
+  body.mk-print-only main>section:not(.po),body.mk-print-only .hero{display:none!important}
+  .mk-footer{background:none;color:var(--mk-ink);box-shadow:none}
+  .mk-footer a{color:var(--mk-brand-ink)}
+  .card,tr,.mk-limit{break-inside:avoid}
+}
+/* ===== 長篇指南骨架 完 ===== */
+
+/* 【工具自己嘅樣式】：只加呢個工具獨有嘅嘢；刻意同標準唔同嘅要寫入 CLAUDE.md「特別嘢」 */
+</style>
+</head>
+<body>
+<div class="mk-print-head"><b>【工具名稱】</b><span>列印日期：<span class="mk-print-date"></span></span></div>
+
+<header class="mk-header">
+  <div class="mk-wrap mk-bar">
+    <!-- 內容有大標題 <h1>，所以工具名用 <span class="mk-name">（每頁一個 <h1>） -->
+    <a class="mk-title" href="#top"><img class="mk-logo" src="favicon.svg" alt="" width="32" height="32"><span class="mk-name">【工具名稱】<small class="mk-sub">【15 字以內簡介】</small></span></a>
+    <!-- 章節導覽：顏色同章節一樣；選中加 aria-current="page"（下面 script 自動按捲動位置搬），唔用 role="tab" -->
+    <nav class="mk-tabs" id="nav" aria-label="章節">
+      <a class="mk-tab" href="#quick" aria-current="page">速查</a>
+      <a class="mk-tab mk-cat-1" href="#ch1">【資格】</a>
+      <a class="mk-tab mk-cat-2" href="#ch2">【計算】</a>
+      <a class="mk-tab mk-cat-3" href="#ch3">【點申請】</a>
+      <a class="mk-tab mk-cat-4" href="#faq">常見問題</a>
+    </nav>
+    <div class="mk-actions">
+      <button type="button" class="mk-share-btn" onclick="mkShare(shareUrl())">分享<span class="mk-long">呢個方案</span></button>
+      <button type="button" class="mk-print-btn" onclick="guidePrint()">列印<span class="mk-long"> / 存 PDF</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <h1>【指南大標題】</h1>
+    <p class="lead">【一句客人角度嘅介紹：呢份指南答你咩問題】</p>
+    <div class="go mk-no-print"><a class="btn" href="#ch2">【快速計算我合唔合資格】 ↓</a><a class="btn ghost" href="#quick">先選擇你的情況</a></div>
+    <div class="meta-row"><span>資料更新：<b data-k="asOf"></b></span><span>【資料來源簡稱】</span></div>
+  </div>
+
+  <!-- 列印情況：beforeprint 時填（標準「按客人情況列印」） -->
+  <div class="mk-print-case" id="printCase"></div>
+
+  <!-- 速查：揀一次，成頁跟住（標準「指南數字點樣講」第 2 點）。class po = 「只印這位客人的情況」都會印 -->
+  <section id="quick" class="ph c0 po">
+    <div class="sec-head mk-chap"><div class="sec-no">速查</div><div><h2>你的情況</h2><p class="mk-chap-q">【我屬邊一類？我嘅上限係幾多？】</p><p>選擇一次，下面所有數字都會按你的情況顯示。</p></div></div>
+    <div class="pick-row">
+      <div class="mk-you-pick" role="group" aria-label="【你屬於哪一類】"><span>你是：</span><button type="button" data-t="a" aria-pressed="true">【類別甲】</button><button type="button" data-t="b" aria-pressed="false">【類別乙】</button></div>
+      <div class="field" style="margin:0"><label for="q_n">家庭人數</label><select id="q_n"></select></div>
+    </div>
+    <div class="mk-you" id="you_quick" aria-live="polite"></div>
+
+    <!-- 要計／不用計一覽（社會福利工具先要；冇就刪走）：跟官方原文、每個計劃分開寫 -->
+    <div class="mk-ct" id="counts" style="margin-top:28px">
+      <h2 class="mk-ct-h">甚麼要計、甚麼不用計？</h2>
+      <p class="mk-ct-sub">橙色是要計的，綠色是不用計的。【計邊個嘅錢，例如：全家一起計。】</p>
+      <div class="mk-ct-jump mk-no-print"><a href="#ct-ast">資產 ↓</a><a href="#ct-inc">入息 ↓</a></div>
+      <div class="mk-ct-sec" id="ct-ast">
+        <h3 class="mk-ct-sec-h"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產<small>加起來的總值</small></h3>
+        <div class="mk-ct-grid">
+          <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div>
+            <ul><li><b>【銀行存款、現金】</b><span>【一句範圍，跟官方原文】</span></li></ul></div>
+          <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
+            <p class="mk-ct-none">沒有。</p></div>
+        </div>
+      </div>
+      <div class="mk-ct-sec" id="ct-inc">
+        <h3 class="mk-ct-sec-h"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息</h3>
+        <div class="mk-ct-grid">
+          <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div>
+            <ul><li><b>【工作收入】</b><span>【工資、兼職、自僱收入】</span></li></ul></div>
+          <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
+            <ul><li><b>【某項】</b><span>【一句範圍；寫埋幾時會變成要計】</span></li></ul></div>
+        </div>
+      </div>
+      <p class="mk-ct-more mk-no-print">想把要計的加起來，看看有沒有超出上限？<a href="#ch2">用快速計算 →</a></p>
+    </div>
+  </section>
+
+  <section id="ch1" class="ph c1">
+    <div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>【申請資格】</h2><p class="mk-chap-q">【我符合申請資格嗎？】</p><p>【原本嘅章節說明】</p></div></div>
+    <div class="grid2">
+      <div class="card"><h3>基本條件</h3><ul class="checks"><li>【條件一】<span>【說明】</span></li><li>【條件二】<span>【說明】</span></li></ul></div>
+      <div class="card"><h3>你的入息及資產上限</h3><div class="mk-you" id="you_lim"></div>
+        <p class="tnote"><span id="other_lim"></span></p></div>
+    </div>
+    <p>【例子：倍數一定配金額（標準第 3 點）】入息不超過上限 2 倍<span class="mk-x" id="x2"></span>。</p>
+    <details class="mk-full"><summary>看 1 至 10 人的完整限額表</summary>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="完整限額表，可左右捲動"><table><thead><tr><th>家庭人數</th><th>全家每月入息上限</th><th>全家資產上限（加起來的總值）</th></tr></thead><tbody id="limTable"></tbody></table></div>
+      <p class="tnote">資料來源：【文件名稱、日期】</p></details>
+  </section>
+
+  <section id="ch2" class="ph c2 po">
+    <div class="sec-head mk-chap"><div class="sec-no">02 計算</div><div><h2>【快速計算】</h2><p class="mk-chap-q">【用自己的數字，計一計是否符合？】</p><p>只作初步參考，以【部門】審查為準。</p></div></div>
+    <div class="card">
+      <div class="field"><label for="c_inc">全家每月入息（$）</label><input id="c_inc" type="number" inputmode="numeric" min="0"><span class="hint">【入息要點計，例如已扣強制性強積金供款】</span></div>
+      <div class="field"><label for="c_ast">全家資產（$，加起來的總值）</label><input id="c_ast" type="number" inputmode="numeric" min="0"><span class="hint"><a href="#counts">哪些要計？</a></span></div>
+      <button type="button" class="btn" id="c_go">計算</button>
+      <div class="result" id="printRes" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="ch3" class="ph c3">
+    <div class="sec-head mk-chap"><div class="sec-no">03 申請</div><div><h2>【點申請】</h2><p class="mk-chap-q">【去邊度申請？要帶咩文件？】</p></div></div>
+    <ol class="steps"><li><h3>【第一步】</h3><p>【說明】</p></li><li><h3>【第二步】</h3><p>【說明】</p></li></ol>
+    <div class="note warn"><p><b>如實申報：</b>【部門原文提醒，例如蓄意隱瞞可能觸犯法例】</p></div>
+  </section>
+
+  <section id="faq" class="ph c4">
+    <div class="sec-head mk-chap"><div class="sec-no">04 問答</div><div><h2>常見問題</h2><p class="mk-chap-q">還有甚麼常見疑問？</p></div></div>
+    <div class="faq"><details><summary>【問題】</summary><div><p>【答案，寫出處】</p></div></details></div>
+  </section>
+
+  <section id="next" class="ph c0 po">
+    <div class="sec-head mk-chap"><div class="sec-no">下一步</div><div><h2>想問清楚，可以找誰？</h2><p class="mk-chap-q">看完之後，下一步做甚麼？</p></div></div>
+    <ul class="checks"><li>【部門熱線、網址】</li><li>相關工具：<a href="【網址】">【姊妹篇指南】</a></li></ul>
+  </section>
+</main>
+
+<footer class="mk-footer">
+  <div class="wrap">
+    <p class="disc">【免責聲明：本指南只作一般參考，資料以【部門】最新公布為準。】</p>
+    <p class="disc">資料來源：【文件、網址、日期】</p>
+    <div class="mk-ecard">
+  <div class="mk-ecard-txt"><b>想進一步了解或有疑問？</b><span>歡迎查看我的電子名片，可直接 WhatsApp、加 IG 或儲存聯絡資料。</span></div>
+  <a class="mk-ecard-btn" href="https://api.portfoplus.com/api/v1/adviser/5e41564ab3b1bc00153394db?m=link&amp;r=adviser" target="_blank" rel="noopener">查看電子名片 <span aria-hidden="true">→</span></a>
+  <div class="mk-ecard-qr"><svg viewBox="0 0 41 41" width="90" height="90" shape-rendering="crispEdges" aria-label="電子名片二維碼"><rect width="41" height="41" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM16,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM25,2h1v1h-1zM28,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM35,2h1v1h-1zM36,2h1v1h-1zM37,2h1v1h-1zM38,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM11,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM32,3h1v1h-1zM38,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM14,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM29,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM36,4h1v1h-1zM38,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM14,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM21,5h1v1h-1zM24,5h1v1h-1zM25,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM29,5h1v1h-1zM30,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM35,5h1v1h-1zM36,5h1v1h-1zM38,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM25,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM35,6h1v1h-1zM36,6h1v1h-1zM38,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM14,7h1v1h-1zM20,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM24,7h1v1h-1zM29,7h1v1h-1zM32,7h1v1h-1zM38,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM35,8h1v1h-1zM36,8h1v1h-1zM37,8h1v1h-1zM38,8h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM28,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM27,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM2,11h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM28,11h1v1h-1zM31,11h1v1h-1zM37,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM11,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM20,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM32,12h1v1h-1zM34,12h1v1h-1zM35,12h1v1h-1zM37,12h1v1h-1zM38,12h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM35,13h1v1h-1zM38,13h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM34,14h1v1h-1zM36,14h1v1h-1zM37,14h1v1h-1zM38,14h1v1h-1zM3,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM25,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM33,15h1v1h-1zM37,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM38,16h1v1h-1zM2,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM28,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM33,17h1v1h-1zM34,17h1v1h-1zM37,17h1v1h-1zM38,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM12,18h1v1h-1zM14,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM34,18h1v1h-1zM36,18h1v1h-1zM37,18h1v1h-1zM38,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM5,19h1v1h-1zM9,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM33,19h1v1h-1zM35,19h1v1h-1zM37,19h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM37,20h1v1h-1zM38,20h1v1h-1zM4,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM15,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM32,21h1v1h-1zM35,21h1v1h-1zM38,21h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM34,22h1v1h-1zM36,22h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM9,23h1v1h-1zM10,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM35,23h1v1h-1zM3,24h1v1h-1zM5,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM35,24h1v1h-1zM37,24h1v1h-1zM38,24h1v1h-1zM3,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM33,25h1v1h-1zM34,25h1v1h-1zM37,25h1v1h-1zM38,25h1v1h-1zM3,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM29,26h1v1h-1zM32,26h1v1h-1zM34,26h1v1h-1zM36,26h1v1h-1zM37,26h1v1h-1zM38,26h1v1h-1zM2,27h1v1h-1zM3,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM28,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM33,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM17,28h1v1h-1zM18,28h1v1h-1zM19,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM26,28h1v1h-1zM29,28h1v1h-1zM37,28h1v1h-1zM38,28h1v1h-1zM2,29h1v1h-1zM7,29h1v1h-1zM9,29h1v1h-1zM12,29h1v1h-1zM14,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM23,29h1v1h-1zM24,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM35,29h1v1h-1zM37,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM9,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM16,30h1v1h-1zM17,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM36,30h1v1h-1zM38,30h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM14,31h1v1h-1zM18,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM30,31h1v1h-1zM34,31h1v1h-1zM35,31h1v1h-1zM37,31h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM27,32h1v1h-1zM30,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM36,32h1v1h-1zM38,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM10,33h1v1h-1zM11,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM28,33h1v1h-1zM30,33h1v1h-1zM34,33h1v1h-1zM35,33h1v1h-1zM37,33h1v1h-1zM2,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM12,34h1v1h-1zM14,34h1v1h-1zM16,34h1v1h-1zM17,34h1v1h-1zM19,34h1v1h-1zM21,34h1v1h-1zM24,34h1v1h-1zM27,34h1v1h-1zM29,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM34,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM2,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM8,35h1v1h-1zM10,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM15,35h1v1h-1zM16,35h1v1h-1zM18,35h1v1h-1zM19,35h1v1h-1zM21,35h1v1h-1zM22,35h1v1h-1zM23,35h1v1h-1zM25,35h1v1h-1zM26,35h1v1h-1zM27,35h1v1h-1zM28,35h1v1h-1zM29,35h1v1h-1zM30,35h1v1h-1zM32,35h1v1h-1zM34,35h1v1h-1zM37,35h1v1h-1zM38,35h1v1h-1zM2,36h1v1h-1zM4,36h1v1h-1zM5,36h1v1h-1zM6,36h1v1h-1zM8,36h1v1h-1zM10,36h1v1h-1zM12,36h1v1h-1zM16,36h1v1h-1zM17,36h1v1h-1zM18,36h1v1h-1zM20,36h1v1h-1zM23,36h1v1h-1zM28,36h1v1h-1zM30,36h1v1h-1zM35,36h1v1h-1zM36,36h1v1h-1zM37,36h1v1h-1zM38,36h1v1h-1zM2,37h1v1h-1zM8,37h1v1h-1zM11,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM21,37h1v1h-1zM22,37h1v1h-1zM23,37h1v1h-1zM26,37h1v1h-1zM29,37h1v1h-1zM30,37h1v1h-1zM32,37h1v1h-1zM34,37h1v1h-1zM35,37h1v1h-1zM38,37h1v1h-1zM2,38h1v1h-1zM3,38h1v1h-1zM4,38h1v1h-1zM5,38h1v1h-1zM6,38h1v1h-1zM7,38h1v1h-1zM8,38h1v1h-1zM10,38h1v1h-1zM12,38h1v1h-1zM13,38h1v1h-1zM15,38h1v1h-1zM17,38h1v1h-1zM18,38h1v1h-1zM19,38h1v1h-1zM21,38h1v1h-1zM24,38h1v1h-1zM25,38h1v1h-1zM27,38h1v1h-1zM28,38h1v1h-1zM31,38h1v1h-1zM32,38h1v1h-1zM34,38h1v1h-1zM36,38h1v1h-1zM37,38h1v1h-1zM38,38h1v1h-1z" fill="#000"/></svg></div>
+</div>
+    <p class="mk-copy">© <span class="mk-year">2026</span> Michael Koo Protection Alliance (MKPA). 版權所有。</p>
+  </div>
+</footer>
+
+<script>
+/* ===== 數字（只喺呢度改；每個寫出處同適用日期）===== */
+const ASOF = "【2026 年 4 月 1 日】";            // 【出處】
+// DEMO：示範數字，一定要換走。[人數, 每月入息上限, 資產上限]
+const LIMITS = [[1,10000,300000],[2,16000,400000],[3,20000,500000],[4,25000,600000],[5,30000,700000]];
+const TYPES = { a:{ name:"【類別甲】", x:1 }, b:{ name:"【類別乙】", x:2, note:"資產上限是甲類的兩倍" } };
+
+/* ===== 你的情況（揀一次，成頁跟住）===== */
+const S = { t:"a", n:1 };
+const $ = s => document.querySelector(s);
+const money = v => "$" + Math.round(v).toLocaleString("en-US");
+const lim = n => LIMITS.find(r => r[0] === n) || LIMITS[LIMITS.length - 1];
+document.querySelectorAll("[data-k=asOf]").forEach(e => e.textContent = ASOF);
+$("#q_n").innerHTML = LIMITS.map(r => `<option value="${r[0]}">${r[0]} 人${r[0] === LIMITS.length ? "或以上" : ""}</option>`).join("");
+
+function youRender(){
+  const T = TYPES[S.t], L = lim(S.n), who = `按你揀的情況：<b>${T.name}・${S.n} 人</b>`;
+  document.querySelectorAll(".mk-you-pick button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === S.t)));
+  $("#q_n").value = S.n;
+  const box = `<div class="mk-you-k">${who}<a href="#quick">改情況 ↑</a></div><div class="mk-you-v">
+    <div><span>全家每月入息上限</span><b>${money(L[1])}</b><small>【已扣強制性強積金供款】</small></div>
+    <div><span>全家資產上限（加起來的總值）</span><b>${money(L[2] * T.x)}</b>${T.note ? `<small>${T.note}</small>` : ""}</div></div>`;
+  $("#you_quick").innerHTML = box; $("#you_lim").innerHTML = box;
+  const O = TYPES[S.t === "a" ? "b" : "a"];
+  $("#other_lim").textContent = `另一類（${O.name}）資產上限 ${money(L[2] * O.x)}，不適用於你。`;
+  $("#x2").textContent = `（${S.n} 人：${money(L[1] * 2)} 或以下）`;
+  $("#limTable").innerHTML = LIMITS.map(r => `<tr${r[0] === S.n ? ' class="mk-you-row"' : ""}><td>${r[0]} 人${r[0] === S.n ? '<span class="mk-you-tag">你的情況</span>' : ""}</td><td>${money(r[1])}</td><td>${money(r[2] * T.x)}</td></tr>`).join("");
+  if ($("#printRes").innerHTML) calc();
+}
+document.querySelectorAll(".mk-you-pick button").forEach(b => b.onclick = () => { S.t = b.dataset.t; youRender(); });
+$("#q_n").onchange = e => { S.n = +e.target.value; youRender(); };
+
+/* ===== 計算（結果用標準上限對照條 mkLimit）===== */
+function calc(){
+  const inc = +$("#c_inc").value || 0, ast = +$("#c_ast").value || 0, L = lim(S.n), T = TYPES[S.t];
+  const ok = inc <= L[1] && ast <= L[2] * T.x;
+  const near = ok && (inc >= L[1] * 0.9 || ast >= L[2] * T.x * 0.9);
+  $("#printRes").innerHTML = `<p><span class="mk-rate ${ok ? (near ? "warn" : "ok") : "bad"}">${ok ? (near ? "接近上限" : "初步符合") : "超出限額"}</span></p>`
+    + mkLimit("全家每月入息", inc, L[1], money) + mkLimit("全家資產", ast, L[2] * T.x, money)
+    + `<p class="tnote">按「${T.name}・${S.n} 人」計算。只作初步參考，資格仲有其他條件，以【部門】審查為準。</p>`;
+}
+$("#c_go").onclick = calc;
+
+/* ===== 分享呢個方案：設定放 # 後面，唔包括姓名 ===== */
+function shareUrl(){
+  const p = new URLSearchParams({ t:S.t, n:S.n });
+  if ($("#printRes").innerHTML) { p.set("i", $("#c_inc").value || 0); p.set("a", $("#c_ast").value || 0); }
+  return location.href.split("#")[0] + "#s&" + p.toString();
+}
+(function(){
+  if (!location.hash.startsWith("#s&")) return;
+  const p = new URLSearchParams(location.hash.slice(3));
+  if (TYPES[p.get("t")]) S.t = p.get("t");
+  if (+p.get("n")) S.n = Math.min(+p.get("n"), LIMITS.length);
+  if (p.has("i")) { $("#c_inc").value = p.get("i"); $("#c_ast").value = p.get("a"); addEventListener("DOMContentLoaded", calc); }
+})();
+youRender();
+
+/* ===== 列印：問只印客人情況定全份（標準 mkPrintAsk）；頂部寫列印情況 ===== */
+function guidePrint(){
+  mkPrintAsk({ ready: () => !!$("#printRes").innerHTML, only:"只印這位客人的情況", onlyNote:"列印情況、速查、計算結果、下一步（約 1–2 頁）", full:"印全份指南", fullNote:"所有章節" });
+}
+addEventListener("beforeprint", () => {
+  $("#printCase").innerHTML = `<b>列印情況</b>：類別：${TYPES[S.t].name}・家庭人數：${S.n} 人${$("#printRes").innerHTML ? `・已計算：全家每月入息 ${money(+$("#c_inc").value || 0)}、資產 ${money(+$("#c_ast").value || 0)}` : ""}`;
+});
+
+/* ===== 導覽：捲到邊章，嗰粒加 aria-current；手機自動捲入畫面 ===== */
+(function(){
+  const nav = $("#nav"), links = [...nav.querySelectorAll("a")], secs = links.map(a => $(a.getAttribute("href")));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const a = links[secs.indexOf(e.target)]; if (!a || a.getAttribute("aria-current")) return;
+    links.forEach(x => x.removeAttribute("aria-current")); a.setAttribute("aria-current", "page");
+    const l = a.offsetLeft - nav.offsetLeft, r = l + a.offsetWidth;
+    if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left:l - 16, behavior:"smooth" });
+  }), { rootMargin:"-45% 0px -50% 0px" });
+  secs.forEach(s => s && io.observe(s));
+})();
+</script>
+<script>
+/* 分享呢個方案：手機彈出分享選單（WhatsApp 等），電腦複製連結。
+   url 要包括客人揀嘅設定（例如放喺 # 後面），但唔可以包括客人姓名。 */
+function mkShare(url){
+  url=url||location.href;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:document.title,url:url}).catch(function(){});return;}
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(
+    function(){mkToast('已複製連結，客人撳開會見到同一個方案');},
+    function(){window.prompt('複製呢條連結：',url);});
+}
+function mkToast(msg){var t=document.createElement('div');t.className='mk-toast';t.setAttribute('role','status');t.textContent=msg;(document.querySelector('dialog[open]')||document.body).appendChild(t);setTimeout(function(){t.remove();},2400);}
+</script>
+<script>
+(function(){var d=new Date();
+document.querySelectorAll('.mk-year').forEach(function(e){e.textContent=d.getFullYear();});
+document.querySelectorAll('.mk-print-date').forEach(function(e){e.textContent=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';});})();
+</script>
+<script>
+/* mkLimit("資產", 520000, 590000, money) → 一行對照條；90% 以上琥珀、超出紅 */
+function mkLimit(label, val, lim, money){
+  var r = lim ? val / lim : 0, cls = val > lim ? 'bad' : r >= 0.9 ? 'warn' : 'ok';
+  var gap = val > lim ? '超出 ' + money(val - lim) : (cls === 'warn' ? '接近上限，' : '') + '仍有 ' + money(lim - val);
+  return '<div class="mk-limit ' + cls + '"><div class="mk-limit-h"><span class="mk-limit-k">' + label + '</span><span class="mk-limit-v"><b>' + money(val) + '</b>／上限 ' + money(lim) + '</span></div>'
+    + '<div class="mk-limit-bar" aria-hidden="true"><i style="width:' + Math.min(100, r * 100).toFixed(1) + '%"></i></div><div class="mk-limit-gap">' + gap + '</div></div>';
+}
+/* mkTiers([{n:"正常租金",from:0,to:51740,lv:0},…], 70000, maxShown, money)：每級一段，按金額闊度；最後一級 to 填 null */
+function mkTiers(tiers, val, max, money){
+  var span = function(t){ return ((t.to == null ? max : Math.min(t.to, max)) - t.from) / max; };
+  var on = tiers.findIndex(function(t){ return val >= t.from && (t.to == null || val <= t.to); });
+  var pin = Math.max(8, Math.min(92, val / max * 100));
+  return '<div class="mk-tiers"><b class="mk-tiers-pin" style="left:' + pin + '%">你在這裡</b><div class="mk-tiers-bar" aria-hidden="true">'
+    + tiers.map(function(t, i){ return '<span class="lv' + t.lv + (i === on ? ' on' : '') + '" style="flex:' + span(t) + '"></span>'; }).join('')
+    + '</div><div class="mk-tiers-lab">' + tiers.map(function(t, i){ return '<span class="' + (i === on ? 'on' : '') + '" style="flex:' + span(t) + '">' + t.n + '<br><i>' + (i ? money(t.from) : '') + '</i></span>'; }).join('') + '</div></div>';
+}
+</script>
+<script>
+/* mkPrintAsk({ ready:()=>bool, only:'只印這位客人的情況', onlyNote:'約 1–2 頁', full:'印全份指南', fullNote:'', onlyClass:'mk-print-only' })
+   ready() 回 false（例如未計過）就直接印全份；body 加 onlyClass 時，工具自己用 CSS 收起其他章節；印完自動移走 */
+function mkPrintAsk(o){
+  o = o || {};
+  if (window.mkPrintBlocked && window.mkPrintBlocked()) { window.mkPrintHelp && window.mkPrintHelp(); return; }
+  if (o.ready && !o.ready()) { window.print(); return; }
+  var d = document.getElementById('mkPask');
+  if (!d) { d = document.createElement('dialog'); d.id = 'mkPask'; d.className = 'mk-pask'; d.setAttribute('aria-labelledby', 'mkPaskT'); document.body.appendChild(d); }
+  d.innerHTML = '<h2 id="mkPaskT">想印哪一份？</h2>'
+    + '<button type="button" class="mk-pask-btn on" data-m="only">' + (o.only || '只印這位客人的情況') + '<small>' + (o.onlyNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-btn" data-m="full">' + (o.full || '印全份') + '<small>' + (o.fullNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-x" data-m="x">取消</button>';
+  d.onclick = function(e){
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    d.close(); if (b.dataset.m === 'x') return;
+    if (b.dataset.m === 'only') document.body.classList.add(o.onlyClass || 'mk-print-only');
+    setTimeout(function(){ window.print(); }, 60);
+  };
+  d.showModal(); d.querySelector('.mk-pask-btn').focus();
+}
+addEventListener('afterprint', function(){ document.body.classList.remove('mk-print-only'); });
+</script>
+<script>/* 列印時打開所有 .mk-full，印完還原 */
+(function(){var o=[];addEventListener("beforeprint",function(){o=[].slice.call(document.querySelectorAll("details.mk-full:not([open])"));o.forEach(function(d){d.open=true;});});addEventListener("afterprint",function(){o.forEach(function(d){d.open=false;});o=[];});})();</script>
+<script>/* MKPA 標準：可捲動框（闊表格等）加 tabindex／role／aria-label，等鍵盤都捲到；新加入嘅表格自動處理 */
+(function(){var SEL='.table-wrap,.table-scroll,.tbl-wrap,.cmpwrap,.mk-scroll',t=0;
+function lab(w){var e=w,h=null;while(e&&e!==document.body&&!h){var p=e.previousElementSibling;while(p&&!h){if(/^H[1-4]$/.test(p.tagName))h=p;else if(p.querySelectorAll){var q=p.querySelectorAll('h1,h2,h3,h4');if(q.length)h=q[q.length-1];}p=p.previousElementSibling;}e=e.parentElement;}
+return (h?h.textContent.replace(/\s+/g,' ').trim().slice(0,40)+'：':'')+'表格，可左右捲動';}
+function fix(){t=0;document.querySelectorAll(SEL).forEach(function(w){if(w.hasAttribute('tabindex'))return;w.tabIndex=0;w.setAttribute('role','region');if(!w.hasAttribute('aria-label'))w.setAttribute('aria-label',lab(w));});}
+fix();new MutationObserver(function(){if(!t)t=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true});})();</script>
+<!-- MKPA 列印保護（由 _standard/snippets.html 複製）：iPhone 主畫面 app 模式、WhatsApp／IG／Facebook／微信等 app 內置瀏覽器唔支援列印，撳「列印」時改為提示用 Safari／Chrome 開 -->
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  function blocked(){
+    var inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|MicroMessenger|WeChat|Messenger|Threads|Snapchat|TikTok|BytedanceWebview/i.test(ua);
+    var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches&&/iPhone|iPad|iPod/i.test(ua));
+    return inApp||standalone;
+  }
+  function help(){
+    var old=document.querySelector(".mk-printhelp"); if(old) old.remove();
+    var d=document.createElement("div"); d.className="mk-printhelp"; d.setAttribute("role","dialog"); d.setAttribute("aria-label","列印提示");
+    d.innerHTML='<p><b>此畫面不支援列印</b>從主畫面圖示或 WhatsApp、IG 等應用程式開啟時，手機無法列印。請按「複製連結」，貼到 Safari 或 Chrome 開啟，再按「列印 / 存 PDF」。</p><div><button type="button" class="mk-printhelp-copy">複製連結</button><button type="button" class="mk-printhelp-close">知道了</button></div>';
+    document.body.appendChild(d);
+    d.querySelector(".mk-printhelp-close").onclick=function(){d.remove();};
+    d.querySelector(".mk-printhelp-copy").onclick=function(){
+      var b=this,u=location.href,ok=function(){b.textContent="已複製";};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt("請複製這條連結：",u);});}else{prompt("請複製這條連結：",u);}
+    };
+  }
+  window.mkPrintBlocked=blocked; window.mkPrintHelp=help;
+  document.addEventListener("click",function(e){
+    var t=e.target&&e.target.closest&&e.target.closest(".mk-print-btn");
+    if(!t||!blocked()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); help();
+  },true);
+})();
+</script>
+<!-- /MKPA 列印保護 -->
+<!-- MKPA 排版 -->
+<script>/* MKPA 標準：數字同單位之間嘅空格（「60 歲」「2026 年 2 月 1 日」「HKD 100,000」）改做不換行空格，唔會一半喺行尾一半跌落下一行；60 字以內嘅短段落加 .mk-balance（平均分行，唔會得一隻字跌落去）；數字緊貼單位（「75歲」）會補返一個不換行空格（標準要留空格）；JS 後加嘅字自動處理 */
+(function(){var N='\u00a0',U='年月日歲倍萬億個間項次天宗人份頁號元期級組區成類種位條張隻分秒小周星',
+A=new RegExp('(\\d%?) (?=['+U+'%])','g'),D=new RegExp('(\\d)(?=['+U+'])','g'),B=/([年月]) ?(?=\d)/g,C=/(HKD|USD|RMB|CNY|HK\$|US\$|第|約|共|每|逾|滿) (?=[\d$])/g,T=/\d ?[\u4e00-\u9fff%]|[年月] ?\d|(HKD|USD|RMB|CNY|HK\$|US\$|第|約|共|每|逾|滿) [\d$]/,q=0,
+SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CODE:1,PRE:1,NOSCRIPT:1};
+function fix(){q=0;document.querySelectorAll('p:not(.mk-balance)').forEach(function(p){if(p.textContent.trim().length<=60)p.classList.add('mk-balance');});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+while(n=w.nextNode()){var v=n.nodeValue;if(!T.test(v)||!n.parentNode||SKIP[n.parentNode.nodeName]||n.parentNode.isContentEditable)continue;
+var x=v.replace(A,'$1'+N).replace(D,'$1'+N).replace(B,'$1'+N).replace(C,'$1'+N);if(x!==v)n.nodeValue=x;}}
+fix();new MutationObserver(function(){if(!q)q=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
+<!-- /MKPA 排版 -->
+
+</body>
+</html>
