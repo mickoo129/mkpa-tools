@@ -15,6 +15,11 @@
       "id": "welfare",
       "name": "政府福利及房屋",
       "cat": 7
+    },
+    {
+      "id": "other",
+      "name": "其他工具",
+      "cat": 7
     }
   ],
   "tools": [
@@ -152,6 +157,37 @@
       "url": "https://summaryrep.netlify.app/",
       "group": "insurance",
       "show": true
+    },
+    {
+      "id": "gift-inventory",
+      "name": "贈品記數",
+      "sub": "客人贈品訂購及派發記錄",
+      "desc": "每年送俾客人嘅贈品：記低產品數量、邊個訂咗幾多、幾時攞、賣出同額外送出；資料存喺自己 Google Sheet。",
+      "url": "https://gift-inventory.netlify.app/",
+      "group": "other",
+      "show": true,
+      "external": true,
+      "icon": "https://gift-inventory.netlify.app/apple-touch-icon.png"
+    },
+    {
+      "id": "numgps",
+      "name": "數字人生GPS",
+      "sub": "生日數字、五行及流年流月",
+      "desc": "入陽曆生日，計倒正三角、主性格、聯合數字、五行同流年流月流日。",
+      "url": "https://numgps.netlify.app/",
+      "group": "other",
+      "show": true,
+      "external": true
+    },
+    {
+      "id": "goodlife-code",
+      "name": "好命密碼 · 數字磁場",
+      "sub": "號碼數字磁場分析",
+      "desc": "好命密碼數字磁場工具：拆組、計分、命格同流年。",
+      "url": "https://goodlife-code.netlify.app/",
+      "group": "other",
+      "show": true,
+      "external": true
     }
   ],
   "home": "https://mkpa.netlify.app/"
