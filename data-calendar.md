@@ -6,7 +6,9 @@
 |---|---|---|---|
 | 1 月中 | 長生津、生果金新金額及限額（2 月 1 日生效） | oala、elderly-housing-calc | 兩個工具數字要一致 |
 | 2 月底／3 月 | 財政預算案：長生津雙糧、TVC／延期年金扣稅上限 | oala、finacial-planning | |
+| 2、5、8、11 月底 | 醫療費用減免入息限額（醫管局按統計處住戶入息中位數每季更新） | public-medical-fees | 改 `INC`、`D.incDate` |
 | 3 月中 | 公屋入息及資產限額（4 月 1 日生效） | public-rental-housing、elderly-housing-calc | 兩個工具數字要一致 |
 | 12 月至翌年上半年 | 居屋新一期銷售安排（日期、白表限額、按揭成數、配額、售價折扣；房委會通常 12 月通過、翌年上半年接受申請） | home-ownership-scheme | 公屋限額 4 月改時亦要對居屋工具嘅 `PRH_INC` |
+| 4 月 | 醫療費用減免資產限額（跟公屋資產限額，每年一次）；全年收費上限 `CAP_YEAR` 4 月 1 日加一年 | public-medical-fees | 同公屋 4 月改限額一齊做 |
 | 6 月底 | 分紅實現率（各公司 3–6 月公布上一個報告年度） | fulfillment-ratio | 可以分批更新 |
 | 12 月中 | 危疾定義更新計劃推廣期（12 月 31 日完） | ci-promotion | 決定工具去留或者改日期 |

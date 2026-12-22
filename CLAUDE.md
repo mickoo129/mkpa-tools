@@ -16,6 +16,7 @@
 | `mickoo129/finacial-planning` | 理財需求分析：人生計劃、壓力測試及四桶金（顧問面談用，主頁有顯示） | 純前端 |
 | `mickoo129/elderly-housing-calc` | 長者公屋＋長生津計算機：一次過睇長生津同公屋資格（三個情況） | 純前端 |
 | `mickoo129/hk-hospitals` | 香港醫院指南：公立、私家醫院、專科及急症搜尋 | 純前端 ＋ 一個 Netlify Function（急症室即時等候時間） |
+| `mickoo129/public-medical-fees` | 公營醫療費用指南：公立醫院收費、全年 $10,000 上限、自動豁免、醫療費用減免（初步計算）及自費藥物資助 | 純前端 |
 | `mickoo129/hk-medical-insurance-compare` | 醫保對照：自願醫保、危疾及癌症保障比較 | 純前端 |
 | `mickoo129/oala` | 長者生活津貼全程指南 | 純前端 |
 | `mickoo129/mpf-compass` | 積金羅盤：強積金成分基金分析 | React + Vite（要 build），GitHub Actions 更新 MPFA 資料 |
@@ -117,6 +118,7 @@
 | finacial-planning | `pyramid` |
 | fulfillment-ratio | `gauge` |
 | hk-hospitals | `pin-plus` |
+| public-medical-fees | `receipt-plus` |
 | hk-medical-insurance-compare | `shield-plus` |
 | mpf-compass | `compass` |
 | oala | `elder-cane` |

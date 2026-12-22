@@ -488,7 +488,10 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
   section.ph,section.ph:nth-of-type(odd){background:none;box-shadow:none;clip-path:none;padding:12px 0}
   .hero .go,.pick-row,.faq summary::after{display:none!important}
   body.mk-print-only main>section:not(.po),body.mk-print-only .hero{display:none!important}
-  .mk-footer{background:none;color:var(--mk-ink);box-shadow:none}
+  body{background:#fff}
+  .mk-header{display:none!important}
+  .mk-footer{background:none;color:var(--mk-ink);box-shadow:none;clip-path:none;margin-top:16px;padding:12px 0 0}
+  .mk-footer .mk-copy,.mk-footer .disc{color:var(--mk-ink);opacity:1}
   .mk-footer a{color:var(--mk-brand-ink)}
   .card,tr,.mk-limit{break-inside:avoid}
 }

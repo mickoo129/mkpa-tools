@@ -55,6 +55,15 @@
       "show": true
     },
     {
+      "id": "public-medical-fees",
+      "name": "公營醫療費用指南",
+      "sub": "收費、全年上限、減免及藥物資助",
+      "desc": "公立醫院 2026 年新收費、全年 $10,000 上限、自動豁免同醫療費用減免，仲可以初步計合唔合資格；自費藥物資助連去醫管局官方計算。",
+      "url": "https://public-medical-fees.netlify.app/",
+      "group": "insurance",
+      "show": true
+    },
+    {
       "id": "fulfillment-ratio",
       "name": "紅利分紅實現率",
       "sub": "香港保險公司分紅實現率比較",
