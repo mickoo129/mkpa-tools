@@ -356,6 +356,38 @@ tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
 /* 倍數旁邊嘅金額 */
 .mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
 @media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
+/* ---- 資訊頁一眼睇到重點（2026-12-25，長篇指南）：答案卡 .mk-ans、並排卡 .mk-paths > .mk-path、相同標籤 .mk-same ---- */
+.mk-ans{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;background:#fff;border:2px solid var(--mk-brand);border-radius:18px;padding:20px 24px;margin:0 0 22px}
+.mk-ans>.k{grid-column:1/-1;font-size:15px;color:var(--mk-muted)}
+.mk-ans>.k b{color:var(--mk-brand-ink)}
+.mk-ans>.k a{margin-left:10px}
+.mk-ans>.big{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--mk-deep);font-variant-numeric:tabular-nums}
+.mk-ans>.big small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:15px;font-weight:700;color:var(--mk-muted);margin-top:6px}
+.mk-ans>.say{font-size:clamp(19px,2.2vw,23px);font-weight:700;color:var(--mk-ink);line-height:1.45;margin:2px 0 0}
+.mk-ans>.say em{font-style:normal;color:var(--mk-brand-ink)}
+.mk-ans>.say small{display:block;font-size:15px;font-weight:500;color:var(--mk-muted);margin-top:6px}
+.mk-ans.nobig{grid-template-columns:1fr}
+.mk-same{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.mk-same li{font-size:15px;background:var(--mk-bg);border:1px solid var(--mk-line);border-radius:999px;padding:4px 12px}
+.mk-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:10px}
+.mk-path{--p:var(--mk-brand);--p-ink:var(--mk-brand-ink);background:#fff;border:1px solid var(--mk-line);border-top:6px solid var(--p);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mk-path.mk-cat-1,.mk-path.mk-cat-2,.mk-path.mk-cat-3,.mk-path.mk-cat-4,.mk-path.mk-cat-5,.mk-path.mk-cat-6,.mk-path.mk-cat-7,.mk-path.mk-cat-8{--p:var(--c);--p-ink:var(--c-ink)}
+.mk-path>.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mk-brand-ink);color:#fff}
+.mk-path h3{font-size:21px;color:var(--mk-deep);margin:0}
+.mk-path h3 small{display:block;font-size:14px;font-weight:500;color:var(--mk-muted)}
+.mk-path .p-hero{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:30px;font-weight:700;color:var(--p-ink);line-height:1.15}
+.mk-path .p-hero small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:14px;color:var(--mk-muted);font-weight:500;margin-top:2px}
+.mk-path dl{margin:0;display:grid;gap:8px}
+.mk-path dl>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--mk-line);padding-top:8px;font-size:16px}
+.mk-path dt{color:var(--mk-muted)}
+.mk-path dd{margin:0;font-weight:700;text-align:right}
+.mk-path dl>div.diff{background:var(--mk-warn-soft);border-top-color:transparent;border-radius:8px;padding:6px 10px;margin:0 -10px}
+.mk-path dl>div.diff dt::after{content:"不同";margin-left:6px;font-size:12px;font-weight:700;color:var(--mk-warn);border:1px solid currentColor;border-radius:999px;padding:0 6px}
+.mk-paths-note{font-size:15px;color:var(--mk-muted);margin:0 0 18px}
+.mk-paths-note b{background:var(--mk-warn-soft);color:var(--mk-warn);padding:0 6px;border-radius:6px}
+@media (max-width:680px){.mk-ans{grid-template-columns:1fr}}
+@media print{.mk-ans,.mk-path{break-inside:avoid}.mk-ans{border-width:1.5pt}}
+
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}

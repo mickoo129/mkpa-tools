@@ -6,8 +6,9 @@
   1. 複製成新 repo 嘅 index.html；搜尋「【」，逐個換做工具自己嘅內容；示範數字（DEMO）全部換走。
   2. 數字只放喺 <script> 開頭嘅常數（LIMITS 等），每個寫出處同適用日期；頁面數字全部由常數計，唔好喺 HTML 寫死。
   3. 章節 section.ph + .c1….c8（按 1→8 次序），速查用 .c0（宏利綠）。頁頭分頁掣 .mk-tab.mk-cat-N 同章節顏色一樣。
-  4. 唔使嘅部分（要計／不用計一覽、計算機、完整表）成段刪走；有就跟標準寫法，唔好自己再整一套樣式。
-  5. CSS 第一段（MKPA 統一標準）係 _standard/mkpa.css 原文，同步標準時成段替換；第二段（長篇指南骨架）係指南共用，工具自己嘅樣式加喺最尾「【工具自己嘅樣式】」。
+  4. 每章問題句下面放答案卡（.mk-ans）；有比較就用並排卡（.mk-paths），只列不同（標準「資訊頁一眼睇到重點」）。
+  5. 唔使嘅部分（要計／不用計一覽、計算機、完整表、比較章節）成段刪走；有就跟標準寫法，唔好自己再整一套樣式。
+  6. CSS 第一段（MKPA 統一標準）係 _standard/mkpa.css 原文，同步標準時成段替換；第二段（長篇指南骨架）係指南共用，工具自己嘅樣式加喺最尾「【工具自己嘅樣式】」。
 -->
 <html lang="zh-Hant-HK">
 <head>
@@ -383,6 +384,38 @@ tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
 /* 倍數旁邊嘅金額 */
 .mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
 @media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
+/* ---- 資訊頁一眼睇到重點（2026-12-25，長篇指南）：答案卡 .mk-ans、並排卡 .mk-paths > .mk-path、相同標籤 .mk-same ---- */
+.mk-ans{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;background:#fff;border:2px solid var(--mk-brand);border-radius:18px;padding:20px 24px;margin:0 0 22px}
+.mk-ans>.k{grid-column:1/-1;font-size:15px;color:var(--mk-muted)}
+.mk-ans>.k b{color:var(--mk-brand-ink)}
+.mk-ans>.k a{margin-left:10px}
+.mk-ans>.big{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--mk-deep);font-variant-numeric:tabular-nums}
+.mk-ans>.big small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:15px;font-weight:700;color:var(--mk-muted);margin-top:6px}
+.mk-ans>.say{font-size:clamp(19px,2.2vw,23px);font-weight:700;color:var(--mk-ink);line-height:1.45;margin:2px 0 0}
+.mk-ans>.say em{font-style:normal;color:var(--mk-brand-ink)}
+.mk-ans>.say small{display:block;font-size:15px;font-weight:500;color:var(--mk-muted);margin-top:6px}
+.mk-ans.nobig{grid-template-columns:1fr}
+.mk-same{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.mk-same li{font-size:15px;background:var(--mk-bg);border:1px solid var(--mk-line);border-radius:999px;padding:4px 12px}
+.mk-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:10px}
+.mk-path{--p:var(--mk-brand);--p-ink:var(--mk-brand-ink);background:#fff;border:1px solid var(--mk-line);border-top:6px solid var(--p);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mk-path.mk-cat-1,.mk-path.mk-cat-2,.mk-path.mk-cat-3,.mk-path.mk-cat-4,.mk-path.mk-cat-5,.mk-path.mk-cat-6,.mk-path.mk-cat-7,.mk-path.mk-cat-8{--p:var(--c);--p-ink:var(--c-ink)}
+.mk-path>.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mk-brand-ink);color:#fff}
+.mk-path h3{font-size:21px;color:var(--mk-deep);margin:0}
+.mk-path h3 small{display:block;font-size:14px;font-weight:500;color:var(--mk-muted)}
+.mk-path .p-hero{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:30px;font-weight:700;color:var(--p-ink);line-height:1.15}
+.mk-path .p-hero small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:14px;color:var(--mk-muted);font-weight:500;margin-top:2px}
+.mk-path dl{margin:0;display:grid;gap:8px}
+.mk-path dl>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--mk-line);padding-top:8px;font-size:16px}
+.mk-path dt{color:var(--mk-muted)}
+.mk-path dd{margin:0;font-weight:700;text-align:right}
+.mk-path dl>div.diff{background:var(--mk-warn-soft);border-top-color:transparent;border-radius:8px;padding:6px 10px;margin:0 -10px}
+.mk-path dl>div.diff dt::after{content:"不同";margin-left:6px;font-size:12px;font-weight:700;color:var(--mk-warn);border:1px solid currentColor;border-radius:999px;padding:0 6px}
+.mk-paths-note{font-size:15px;color:var(--mk-muted);margin:0 0 18px}
+.mk-paths-note b{background:var(--mk-warn-soft);color:var(--mk-warn);padding:0 6px;border-radius:6px}
+@media (max-width:680px){.mk-ans{grid-template-columns:1fr}}
+@media print{.mk-ans,.mk-path{break-inside:avoid}.mk-ans{border-width:1.5pt}}
+
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
@@ -511,6 +544,7 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
     <nav class="mk-tabs" id="nav" aria-label="章節">
       <a class="mk-tab" href="#quick" aria-current="page">速查</a>
       <a class="mk-tab mk-cat-1" href="#ch1">【資格】</a>
+      <a class="mk-tab mk-cat-5" href="#cmp">【比較】</a>
       <a class="mk-tab mk-cat-2" href="#ch2">【計算】</a>
       <a class="mk-tab mk-cat-3" href="#ch3">【點申請】</a>
       <a class="mk-tab mk-cat-4" href="#faq">常見問題</a>
@@ -571,15 +605,22 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
 
   <section id="ch1" class="ph c1">
     <div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>【申請資格】</h2><p class="mk-chap-q">【我符合申請資格嗎？】</p><p>【原本嘅章節說明】</p></div></div>
-    <div class="grid2">
-      <div class="card"><h3>基本條件</h3><ul class="checks"><li>【條件一】<span>【說明】</span></li><li>【條件二】<span>【說明】</span></li></ul></div>
-      <div class="card"><h3>你的入息及資產上限</h3><div class="mk-you" id="you_lim"></div>
-        <p class="tnote"><span id="other_lim"></span></p></div>
-    </div>
+    <!-- 答案卡（標準「資訊頁一眼睇到重點」第 1 點）：問題句下面即刻答，大數字放最大 -->
+    <div class="mk-ans" id="ans_ch1" aria-live="polite"></div>
+    <div class="card"><h3>基本條件</h3><ul class="checks"><li>【條件一】<span>【說明】</span></li><li>【條件二】<span>【說明】</span></li></ul></div>
     <p>【例子：倍數一定配金額（標準第 3 點）】入息不超過上限 2 倍<span class="mk-x" id="x2"></span>。</p>
     <details class="mk-full"><summary>看 1 至 10 人的完整限額表</summary>
       <div class="tbl-wrap" tabindex="0" role="region" aria-label="完整限額表，可左右捲動"><table><thead><tr><th>家庭人數</th><th>全家每月入息上限</th><th>全家資產上限（加起來的總值）</th></tr></thead><tbody id="limTable"></tbody></table></div>
       <p class="tnote">資料來源：【文件名稱、日期】</p></details>
+  </section>
+
+  <!-- 比較章節示範（標準「資訊頁一眼睇到重點」第 2、3 點）：並排卡只列不同，相同抽做 .mk-same；唔適用嘅一行帶過 -->
+  <section id="cmp" class="ph c5">
+    <div class="sec-head mk-chap"><div class="sec-no">比較</div><div><h2>【幾個選擇有甚麼分別】</h2><p class="mk-chap-q">【哪一個適合我？】</p></div></div>
+    <div class="mk-ans" id="ans_cmp" aria-live="polite"></div>
+    <div class="mk-paths" id="paths"></div>
+    <p class="mk-paths-note" id="paths_note"></p>
+    <details class="mk-full"><summary>看全部選擇的完整比較表</summary><p class="tnote">【完整比較表放呢度】</p></details>
   </section>
 
   <section id="ch2" class="ph c2 po">
@@ -644,15 +685,43 @@ function youRender(){
   const box = `<div class="mk-you-k">${who}<a href="#quick">改情況 ↑</a></div><div class="mk-you-v">
     <div><span>全家每月入息上限</span><b>${money(L[1])}</b><small>【已扣強制性強積金供款】</small></div>
     <div><span>全家資產上限（加起來的總值）</span><b>${money(L[2] * T.x)}</b>${T.note ? `<small>${T.note}</small>` : ""}</div></div>`;
-  $("#you_quick").innerHTML = box; $("#you_lim").innerHTML = box;
+  $("#you_quick").innerHTML = box;
   const O = TYPES[S.t === "a" ? "b" : "a"];
-  $("#other_lim").textContent = `另一類（${O.name}）資產上限 ${money(L[2] * O.x)}，不適用於你。`;
+  $("#ans_ch1").innerHTML = `<div class="k">${who}<a href="#quick">改情況 ↑</a></div>
+    <div class="big">${money(L[1])}<small>全家每月入息上限</small></div>
+    <p class="say">全家每月入息 <em>${money(L[1])}</em> 或以下、資產 <em>${money(L[2] * T.x)}</em> 或以下，就【初步符合】。<small>另一類（${O.name}）資產上限 ${money(L[2] * O.x)}，不適用於你。</small></p>`;
+  renderPaths();
   $("#x2").textContent = `（${S.n} 人：${money(L[1] * 2)} 或以下）`;
   $("#limTable").innerHTML = LIMITS.map(r => `<tr${r[0] === S.n ? ' class="mk-you-row"' : ""}><td>${r[0]} 人${r[0] === S.n ? '<span class="mk-you-tag">你的情況</span>' : ""}</td><td>${money(r[1])}</td><td>${money(r[2] * T.x)}</td></tr>`).join("");
   if ($("#printRes").innerHTML) calc();
 }
 document.querySelectorAll(".mk-you-pick button").forEach(b => b.onclick = () => { S.t = b.dataset.t; youRender(); });
 $("#q_n").onchange = e => { S.n = +e.target.value; youRender(); };
+
+/* ===== 並排卡（標準「資訊頁一眼睇到重點」）：mine＝適合你、other＝唔適用；不同／相同自動計 ===== */
+// DEMO：示範選項，一定要換走。rows 嘅 key 要同 LBL 一樣
+const OPTS = {
+  p1:{ name:"【選擇一】", who:"【適用於】", hero:"【最突出一點】", heroS:"【一句補充】", cat:1, rows:{ cost:"【例如 $350】", wait:"攪珠", ltv:"90%" } },
+  p2:{ name:"【選擇二】", who:"【適用於】", hero:"【最突出一點】", heroS:"【一句補充】", cat:2, rows:{ cost:"【例如 $300】", wait:"配額", ltv:"90%" } },
+  p3:{ name:"【選擇三】", who:"【只適用於乙類】", hero:"【最突出一點】", heroS:"【一句補充】", cat:3, rows:{ cost:"【例如 $350】", wait:"攪珠", ltv:"95%" } }
+};
+const LBL = { cost:"申請費", wait:"怎樣排隊", ltv:"最高按揭" };
+const MINE = { a:["p1","p2"], b:["p1","p3"] };   // 每類人可以揀邊幾個
+function renderPaths(){
+  const mine = MINE[S.t], other = Object.keys(OPTS).filter(k => !mine.includes(k)), keys = Object.keys(LBL);
+  const diff = keys.filter(k => new Set(mine.map(m => OPTS[m].rows[k])).size > 1), same = keys.filter(k => !diff.includes(k));
+  const all = mine.length > 2 ? "全部" : "兩個";
+  $("#ans_cmp").innerHTML = `<div class="k">按你揀的情況：<b>${TYPES[S.t].name}・${S.n} 人</b><a href="#quick">改情況 ↑</a></div>
+    <div class="big">${mine.length}<small>個選擇適合你</small></div>
+    <p class="say">【一句講晒：例如「你可以揀 A 或者 B，可以一份表一齊申請」】</p>
+    <ul class="mk-same">${same.map(k => `<li>${LBL[k]}：<b>${OPTS[mine[0]].rows[k]}</b>（${all}一樣）</li>`).join("")}</ul>`;
+  $("#paths").innerHTML = mine.map(id => { const o = OPTS[id];
+    return `<article class="mk-path mk-cat-${o.cat}"><span class="tag">適合你</span><h3>${o.name}<small>${o.who}</small></h3>
+      <div class="p-hero">${o.hero}<small>${o.heroS}</small></div>
+      <dl>${diff.map(k => `<div class="diff"><dt>${LBL[k]}</dt><dd>${o.rows[k]}</dd></div>`).join("")}</dl></article>`; }).join("");
+  $("#paths_note").innerHTML = (diff.length ? `卡上只列出<b>不同</b>的地方；一樣的放在上面。` : "")
+    + (other.length ? `<br>不適用於你：${other.map(k => OPTS[k].name).join("、")}。想看全部，打開下面的完整比較表。` : "");
+}
 
 /* ===== 計算（結果用標準上限對照條 mkLimit）===== */
 function calc(){
